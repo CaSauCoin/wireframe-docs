@@ -1,5 +1,5 @@
 ---
-description: What is new in WireFrame EDA 2.0.4 back to 2.0.1 — your own agent in command over MCP, datasheets read on every computer, an MCP server for your own agent, Live Checks, push-and-shove routing, the High-Speed Workbench and Power Analyzer, multi-board products, KiCad and Altium round trips, IPC-2581 and ODB++ — and the release status of each version.
+description: What is new in WireFrame EDA 2.1.0 back to 2.0.1 — an agent that designs stage by stage with a reason for every value, the design meeting with WireFrameShape, your own AI key in every edition, your own agent in command over MCP, datasheets read on every computer, an MCP server for your own agent, Live Checks, push-and-shove routing, the High-Speed Workbench and Power Analyzer, multi-board products, KiCad and Altium round trips, IPC-2581 and ODB++ — and the release status of each version.
 ---
 
 # Release Notes
@@ -12,9 +12,46 @@ description: What is new in WireFrame EDA 2.0.4 back to 2.0.1 — your own agent
 <!-- wf:after-release -->
 
 !!! info "Release status"
-    **WireFrame 2.0.4** is the current release — get it from the [download page](https://wireframe.com.vn/download). The notes below are what changed since **v1.3.8** (March 2026): 2.0.4 back to 2.0.1, then v1.5.47, the beta on the way to 2.0.1.
+    **WireFrame 2.1.0** is the current release — get it from the [download page](https://wireframe.com.vn/download). The notes below are what changed since **v1.3.8** (March 2026): 2.1.0 back to 2.0.1, then v1.5.47, the beta on the way to 2.0.1.
 
 <!-- wf:end-release -->
+
+## 2.1.0
+
+### The agent designs stage by stage
+
+- **Penalty runs the design as a pipeline**, inside WireFrame: the brief, the architecture, the parts, the netlist, the schematic, the placement and the routing. Each stage has its own instructions, may change only what it owns, keeps a checkpoint to go back to, and ends with a gate that says what is still missing. A pipeline that stops short hands the design back to you with what is open and what was found.
+- **Every value has a reason.** Each resistor, capacitor, inductor and crystal states why it has its value: a calculation, a datasheet page, a stated rule or your word. A regulator's capacitors, an inductor, a feedback resistor and a crystal's load capacitors cannot pass the netlist stage without one. `design_calc` works out LDOs, bucks, dividers, bulk and derated ceramic capacitors, I²C and button pull-ups, LED resistors, crystal loads and RC filters, and a calculation named in a reason is run again from the design.
+- **Your brief and architecture are kept.** A BOM or a netlist the agent submits no longer overwrites the architecture you or the agent wrote.
+- **The agent works as an engineer**: guides for planning a design, laying a board out from a plan, finding why a connection is open, and proving a board is done; stage instructions for boards of four layers and more, BGA, RF and high-speed.
+
+### With WireFrameShape
+
+- **The design meeting**: WireFrame takes the electronics seat at WireFrameShape's design meeting — the board is held to the case (fixed parts, the connector pinout, keep-outs), the enclosure appears in WireFrame's 3D view, and the two apps lock the shared folder while one of them writes.
+
+### Your own AI key, everywhere
+
+- **Your own key in every edition**, with DeepInfra or OpenRouter; DeepSeek V4.1 Flash by default.
+- MCP is for your own and your organisation's agents.
+
+### Boards
+
+- **Clearances by copper layer and by kind of copper**, read from KiCad and Altium rules and kept by every layout engine.
+- **Boards of any even number of copper layers up to 32.**
+- **Placement**: an analytical placer, and several placements laid out side by side with the best one kept.
+- **Routing**: differential pairs laid as pairs; a bundle of pairs between two parts brought to one length; the layout says why each open connection is open, part by part.
+- **For your agent**: `read_layout` shows a board's banks of lines, a first routing plan and the vias a route spent; a net's layer can carry a via budget the engines must keep.
+
+### Parts
+
+- A part is recognised by its copper and its body, not only its name; a BOM row's LCSC number installs that part.
+- 3D heights from the KiCad and LCSC models WireFrame downloads.
+
+### Fixes
+
+- An MCP tool the session was not offered never runs; every MCP call asks for your Allow and is counted.
+- The schematic joins wires the way the ERC does; applying a big board's layout no longer holds your agent waiting.
+- A value's reason given with the BOM is kept.
 
 ## 2.0.4
 
