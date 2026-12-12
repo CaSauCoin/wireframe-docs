@@ -46,7 +46,7 @@ Every edit on the undo stack carries **who made it** — you or the AI. After ea
 
 ### The tools it may call, and the edits it may only propose
 
-The agent works through tools. Which ones are offered follows what is open — the board tools need a board, the simulation tools a simulation — and on a real project with its schematic and board open there are 117. They are listed by task on [Use WireFrame from your own agent](mcp.md#the-design-tools): the same tools your own agent reaches over MCP.
+The agent works through tools. Which ones are offered follows what is open — the board tools need a board, the simulation tools a simulation — and on a real project with its schematic and board open there are more than a hundred. They are listed by task on [Use WireFrame from your own agent](mcp.md#the-design-tools): the same tools your own agent reaches over MCP.
 
 Most of them read or measure. The ones that would change the design come in two kinds:
 

@@ -12,7 +12,7 @@ None of them runs until you press **Allow** in WireFrame's AI panel — see [All
 
 ## The design tools behind `call_tool`
 
-One of the 50, `call_tool`, reaches the design tools WireFrame's own Copilot works with. Which ones are offered follows what is open — the board tools need a board, the simulation tools a simulation — and on a real project with its schematic and board open there are **117**. They are listed by task on [Use WireFrame from your own agent](mcp.md#the-design-tools). `list_design_tools` gives the list as it stands, and one tool's full description with `name`; the resource `wireframe://tools` gives every tool's parameters. Both are free.
+One of the 50, `call_tool`, reaches the design tools WireFrame's own Copilot works with. Which ones are offered follows what is open — the board tools need a board, the simulation tools a simulation — and on a real project with its schematic and board open there are **more than a hundred**. They are listed by task on [Use WireFrame from your own agent](mcp.md#the-design-tools). `list_design_tools` gives the list as it stands, and one tool's full description with `name`; the resource `wireframe://tools` gives every tool's parameters. Both are free.
 
 A design tool that can run for minutes — `propose_layout`, `optimize_layout`, `evaluate_layouts`, `propose_placement`, `propose_floorplans`, `close_open_connections`, `analyze_current`, `analyze_thermal`, `run_simulation`, `research_layout`, `repeat_channel` — answers within `wait_s` seconds (20 unless your agent asks for up to 50) or carries on as a job, and `job_status` gives its answer when it is done.
 

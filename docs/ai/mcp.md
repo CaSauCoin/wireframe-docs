@@ -1,6 +1,6 @@
 # Use WireFrame from your own agent
 
-WireFrame speaks the [Model Context Protocol](https://modelcontextprotocol.io), so the agent you already work in — Claude, Codex, Cursor, or any other MCP client — can design the board open in front of you. It gets 50 tools of its own, with which it opens or starts the project, follows the design's pipeline stage by stage, writes the brief, the BOM and the wiring, draws the sheets, writes the fab files, works with WireFrameShape and hands jobs to WireFrame's own agent; and through one of them the design tools WireFrame's Copilot works with: the placer and the layout optimiser, the router's stages, copper pours, the power and signal-integrity solvers, the board check. On a real project with its schematic and board open that is **117 tools**.
+WireFrame speaks the [Model Context Protocol](https://modelcontextprotocol.io), so the agent you already work in — Claude, Codex, Cursor, or any other MCP client — can design the board open in front of you. It gets 50 tools of its own, with which it opens or starts the project, follows the design's pipeline stage by stage, writes the brief, the BOM and the wiring, draws the sheets, writes the fab files, works with WireFrameShape and hands jobs to WireFrame's own agent; and through one of them the design tools WireFrame's Copilot works with: the placer and the layout optimiser, the router's stages, copper pours, the power and signal-integrity solvers, the board check. On a real project with its schematic and board open that is **more than a hundred tools**.
 
 It is not a second WireFrame. Every answer comes from the application you have open, on the project you have open, by the same code that answers the Copilot panel — an agent asking `score_board` over MCP gets the number the panel would show.
 
@@ -120,7 +120,7 @@ What your agent sees when it connects — each one with its parameters is on the
 
 ## The design tools
 
-Which ones are offered follows what is open — the board tools need a board, the planned-design tools a planned design, and `lookup_part_catalog` your own DigiKey or Mouser keys. On a real project with its schematic and board open there are 117. `list_design_tools` gives the list as it stands, one line each, and any one tool in full with its parameters; the resource `wireframe://tools` holds the same. Neither costs a call.
+Which ones are offered follows what is open — the board tools need a board, the planned-design tools a planned design, and `lookup_part_catalog` your own DigiKey or Mouser keys. On a real project with its schematic and board open there are more than a hundred. `list_design_tools` gives the list as it stands, one line each, and any one tool in full with its parameters; the resource `wireframe://tools` holds the same. Neither costs a call.
 
 ### Lay the board out
 
@@ -251,6 +251,8 @@ Which ones are offered follows what is open — the board tools need a board, th
 | `read_datasheet` | What a part's datasheet says on a topic, from the PDF WireFrame read |
 | `draft_part` | Draft a part — symbol and land — from the pin table research found |
 | `lookup_datasheet` | A part's datasheet URL and package from the library index |
+| `design_calc` | Work out a support part's value — LDO and buck parts, dividers, bulk and derated ceramic capacitors, pull-ups, LED resistors, crystal loads, RC filters — and say why; with `apply_to` it writes the value and its reason on that BOM row |
+| `check_part_mechanics` | Whether a land and its 3D body are the part, measured rather than read off names: contacts, pitch, rows, SMD or through-hole, the body on the board |
 | `lookup_part_catalog` | Ask DigiKey and Mouser about one part number, with your keys |
 | `lookup_lcsc` | Ask JLCPCB / LCSC: stock, price breaks, whether it is still sold |
 | `find_alternatives` | Other orderable parts that can do a planned row's job |
