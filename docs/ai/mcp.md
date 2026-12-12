@@ -1,6 +1,6 @@
 # Use WireFrame from your own agent
 
-WireFrame speaks the [Model Context Protocol](https://modelcontextprotocol.io), so the agent you already work in — Claude, Codex, Cursor, or any other MCP client — can design the board open in front of you. It gets 33 tools of its own, with which it opens or starts the project, writes the BOM and the wiring, draws the sheets and hands jobs to WireFrame's own agent; and through one of them the design tools WireFrame's Copilot works with: the placer and the layout optimiser, the router's stages, copper pours, the power and signal-integrity solvers, the board check. On a real project with its schematic and board open that is **117 tools**.
+WireFrame speaks the [Model Context Protocol](https://modelcontextprotocol.io), so the agent you already work in — Claude, Codex, Cursor, or any other MCP client — can design the board open in front of you. It gets 50 tools of its own, with which it opens or starts the project, follows the design's pipeline stage by stage, writes the brief, the BOM and the wiring, draws the sheets, writes the fab files, works with WireFrameShape and hands jobs to WireFrame's own agent; and through one of them the design tools WireFrame's Copilot works with: the placer and the layout optimiser, the router's stages, copper pours, the power and signal-integrity solvers, the board check. On a real project with its schematic and board open that is **117 tools**.
 
 It is not a second WireFrame. Every answer comes from the application you have open, on the project you have open, by the same code that answers the Copilot panel — an agent asking `score_board` over MCP gets the number the panel would show.
 
@@ -59,7 +59,7 @@ Some changes wait for **you**. A high-speed patch or a power fix is applied only
 
 It works on one project at a time, the **active** one: it can open another project, start a new one or close one whose work is saved, and every other tool then works on the project now active. It never closes a project with unsaved changes — that choice stays yours. Some things it cannot do at all: it cannot export Gerbers (do that from the app), and only **one client** may be connected to a WireFrame at a time. A second one is told so and refused. Your agent's own subagents share its connection, so a reviewer can read the design while it works.
 
-## The 33 tools
+## The 50 tools
 
 What your agent sees when it connects — each one with its parameters is on the [MCP tool reference](mcp-tools.md):
 
@@ -68,6 +68,13 @@ What your agent sees when it connects — each one with its parameters is on the
 | `read_design` | The plan as it stands: every part with its binding and what blocks it, every net, the checkers' findings, the blocks and sheets; `pins` adds the real pin tables |
 | `read_guide` | How to design a board here, by topic — `start_here` first |
 | `design_status` | Is the design done? The checks in one answer, with `done` and what remains |
+| `pipeline_status` | Where the design stands, stage by stage — brief, architecture, parts, netlist, schematic, board, placement, routing, verification, mechanical, release — each gate judged by the engines' own checks |
+| `read_skill` | A stage's skill: who writes in it, its tools, its budget, the gate that ends it and how to do it well |
+| `pipeline_begin` | Enter a stage once every earlier gate passes; it keeps a checkpoint to go back to |
+| `pipeline_finish` | Leave the open stage; it is committed only when its gate passes |
+| `pipeline_request_change` | Send a finding to the stage that owns it, or close one that was fixed |
+| `pipeline_rollback` | Put a stage back to how the project stood when it began |
+| `write_brief` | Write the brief (MUST / ASSUMED / OPEN lines) and the architecture on their own; a BOM or netlist sent later keeps them |
 | `submit_bom` | Write the BOM; every row is checked and matched to the library |
 | `bind_part` | Bind one BOM row to the symbol and footprint you chose, overruling the matcher |
 | `install_part` | Get a part the library does not hold yet — by part number from WireFrame's published library and LCSC, or a `draft_part` draft |
@@ -82,6 +89,15 @@ What your agent sees when it connects — each one with its parameters is on the
 | `open_project` | Open a project, by its `.prjxml` or its folder, and make it the active one; already open, it only becomes active |
 | `new_project` | Create an empty project in a folder of its own and make it the active one |
 | `close_project` | Close an open project; refused while any of its sheets or boards has unsaved changes |
+| `wfe_wfs_link_status` | Where the board stands with WireFrameShape: published or not, whether the newest mechanical result was built on it, the checks and the next step |
+| `wfe_export_snapshot` | Put the board as it is in the exchange folder for WireFrameShape |
+| `wfe_export_bom` | Put the BOM in the exchange folder, one line per footprint; a part with no 3D model asks WireFrameShape to draw one |
+| `wfe_import_board_brief` | Take WireFrameShape's board brief — the case's outline, holes, fixed parts, keep-outs — into the board shape, once you say yes |
+| `wfe_read_mechanical_result` | WireFrameShape's result for the board: the enclosure, its cut-outs and standoffs, the checks, the clearance report and the STEP files |
+| `wfe_adopt_models` | Take in the 3D models WireFrameShape drew and set them on the parts, once you say yes |
+| `wfe_file_meeting_request` | File a request for the design meeting, once you say yes |
+| `wfe_link_lock` | Hold the exchange folder while WireFrame writes to it |
+| `wfe_link_unlock` | Let go of the exchange folder |
 | `ask_penalty` | Give WireFrame's own agent one bounded job; its answer ends with what WireFrame measured it changing |
 | `run_command` | Have WireFrame's agent run one of its slash commands, such as `/layout` or `/bom` |
 | `list_commands` | Every slash command offered right now, with what it does |
@@ -95,6 +111,7 @@ What your agent sees when it connects — each one with its parameters is on the
 | `build_blocks` | Have WireFrame's agent group the design into blocks and build the sheets from them |
 | `place_schematic` | Place the parts on the sheets, marking anything unresolved on the canvas; with `review_only` it only reports |
 | `update_pcb` | Push the schematic's netlist onto the board and save it |
+| `write_fab_outputs` | Write Gerbers, drill, BOM, pick-and-place and the assembly drawing into the project's fab/ folder, with the board they were made from |
 | `list_design_tools` | The design tools `call_tool` can run on this project, one line each, or one in full |
 | `job_status` | The answer of a long tool that outlasted its call, or that it is still running |
 | `call_tool` | Call one of the design tools below by name, with JSON arguments |
@@ -288,7 +305,7 @@ You pay for changes, not for looking. A call counts when it changes your design 
 | `list_projects`, `open_project`, `close_project` | 0 |
 | Connecting, listing the tools, reading `wireframe://tools` or a guide | 0 |
 | A call refused: no plan with MCP, the month's calls spent, WireFrame's agent busy, a job still running | 0 |
-| One of the 33 the app cannot offer right now, or a name that is not one of them | 0 |
+| One of the 50 the app cannot offer right now, or a name that is not one of them | 0 |
 
 The design tools that count through `call_tool` are the ones that change the design: `apply_layout`, `apply_placement`, `propose_layout_intent`, `close_open_connections`, `restore_board`, `repeat_channel` with `commit: true`, `set_layout_rules`, `set_copper_layers`, `edit_zones`, `set_board_sides`, `edit_board_stack`, `apply_topology`, `apply_board_split`, `apply_approved_patch`, `rollback_revision`, `power_setup_rail`, `power_apply_approved_fix`, `add_vias`, `arrange_block` and `install_spice_model` — and `edit_board_shape` and `high_speed` whatever they are asked, because each can change the board as well as read it. Every other design tool only reads, measures or proposes, and is free.
 
@@ -307,7 +324,7 @@ The bridge your agent starts talks to WireFrame over a local socket in your own 
 ## Next
 
 - [Connect Claude, Codex, Cursor or another agent](mcp-connect.md)
-- [MCP tool reference](mcp-tools.md) — the 33 tools and their parameters
+- [MCP tool reference](mcp-tools.md) — the 50 tools and their parameters
 - [What waits for your approval](approvals.md)
 - [Copilot commands](commands.md) — what `run_command` can run
 - [AI credit & your data](models-and-credits.md) — what `ask_penalty` spends
