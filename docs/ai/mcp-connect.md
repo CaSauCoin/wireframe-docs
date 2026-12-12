@@ -4,8 +4,8 @@ Your agent reaches WireFrame through a small program that comes with it, `wf-mcp
 
 Before you start:
 
-1. **WireFrame 2.0.1 or later.** Earlier releases have no MCP server. This guide describes 2.0.3, where your agent takes command of the design and only the calls that change it are counted; 2.0.1 and 2.0.2 offer fourteen tools and count every call.
-2. **Signed in, on Pro or Max.** MCP is not in Free.
+1. **WireFrame 2.0.1 or later.** Earlier releases have no MCP server. This guide describes 2.1.0, where your agent takes command of the design and every call it makes is counted; 2.0.3 and 2.0.4 count only the calls that change the design, and 2.0.1 and 2.0.2 offer fourteen tools and count every call.
+2. **Signed in.** Every account has MCP, with a monthly allowance of calls; see [how calls are counted](mcp.md#how-calls-are-counted).
 3. **WireFrame open, with the project open.** For the board tools, the board's tab should be the one in front.
 
 ## Claude Desktop in five steps
@@ -136,7 +136,7 @@ The first time your agent calls a tool, WireFrame's **AI panel** shows a card: *
 
 ## Check that it works
 
-Press **Allow** in WireFrame, then ask your agent: *"Is WireFrame busy?"* It calls `is_busy` and answers that the agent is idle — WireFrame is connected. Then ask what it can do on the open board: it lists the design tools with `list_design_tools`, or reads them from `wireframe://tools`, and neither costs a call. Before it designs anything, have it read the guide `start_here` with `read_guide`, which is free too.
+Press **Allow** in WireFrame, then ask your agent: *"Is WireFrame busy?"* It calls `is_busy` and answers that the agent is idle — WireFrame is connected. Then ask what it can do on the open board: it lists the design tools with `list_design_tools`, one call, or reads them from the resource `wireframe://tools`, which is not counted. Before it designs anything, have it read the guide `start_here`: with `read_guide` that is one call, and read as the resource `wireframe://guide/start_here` it is not counted.
 
 ## When it does not connect
 
@@ -152,8 +152,8 @@ The agent reports WireFrame's own words. Here is what each one means:
 | "The agent is still working on the last request…" | A turn is running; a second one, or a change, would land in the middle of it. Not counted. | Poll `is_busy`, then `read_transcript`; or call `stop`. |
 | "Job … is still running, so nothing was sent…" | A long design tool is running as a job; a second one, or a change, would race it on the same board. Not counted. Reads keep working. | Call `job_status` for its answer, or `stop`. |
 | "… is not one of the design tools this project offers" | `call_tool` reaches only the tools `list_design_tools` lists for the open project. | Read the list and pick a tool from it. |
-| "MCP is not included in this plan. Pro and Max include it." | The account is on Free. | See the [plans](https://wireframe.com.vn/pricing#mcp). |
-| "This account's MCP allowance is spent…" | Pro's 500 calls this month are used. | Wait for the monthly reset, or add an MCP pack. |
+| "This account's MCP calls are spent: the month's free calls and any pack. Buy a pack at wireframe.com.vn/pricing#packs, or wait for the monthly reset." | The month's calls and any pack are used. The call was not counted. | Buy a [pack](https://wireframe.com.vn/pricing#mcp), or wait for the monthly reset. |
+| "This account cannot use MCP right now; see wireframe.com.vn/account." | The account server refuses MCP to this account. | Open your account page. |
 | "This build of WireFrame is older than the release MCP ships in…" | WireFrame is older than 2.0.1. | Update WireFrame. |
 | "Nobody is signed in to WireFrame…" | Calls cannot be counted without an account. | Sign in from WireFrame's account menu. |
 | "The account server could not be reached…" | WireFrame is offline. | Check the connection; the call was not counted. |

@@ -70,7 +70,7 @@ An agent you run yourself — Claude, Codex, Cursor or another MCP client — re
 It can work in three ways:
 
 - **Write the design itself** with its own tools — `submit_bom`, `bind_part`, `submit_netlist`, `submit_blocks`, `edit_schematic` — and ask `design_status` whether it is done. The reasoning is your agent's, and such a call spends no AI credits.
-- **Hand a job to WireFrame's agent** with `ask_penalty` or `run_command`. WireFrame's agent then works from everything above — the design graph, the contracts, the datasheets, the project's memory — with its own sequencing, and spends your plan's AI credits exactly as it would if you had typed the request in the panel.
+- **Hand a job to WireFrame's agent** with `ask_penalty` or `run_command`. WireFrame's agent then works from everything above — the design graph, the contracts, the datasheets, the project's memory — with its own sequencing, and uses your AI model exactly as it would if you had typed the request in the panel.
 - **Call the design tools itself** with `call_tool`. The reasoning is your agent's, and WireFrame supplies the measurements, by the same code that answers the Copilot panel: `score_board` over MCP gets the number the panel would show. Such a call spends no AI credits.
 
 Either way the same rules hold. Nothing runs until you press **Allow**; proposals work on a copy; a high-speed patch or a power fix waits for your approval in WireFrame's own window; and each step that applies is one undoable step, recorded against the client that made it. Your agent works on the active project — it can open another or start a new one, and closes one only when its work is saved — it cannot export Gerbers, and only one client is connected to a WireFrame at a time.

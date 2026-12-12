@@ -249,7 +249,7 @@ brief_sha256: 5081b018a987adf6
 | **Simulation** | **Default analysis**, **Transient defaults** (stop time, time step), **Engines** (ngspice is built in; Xyce, LTspice, and an external ngspice are optional) |
 | **Libraries** | Library Manager, online catalog, loaded sources, and the library cache folder |
 | **3D Viewer** | Materials of the 3D board preview: solder mask, trace under mask, pad plating, silkscreen |
-| **AI Assistant** | WireFrame AI and your plan's AI credit left — see [AI Copilot](ai/index.md#configure-ai-access) |
+| **AI Assistant** | Your model provider and key (and the AI credit left, on an account granted one) — see [AI Copilot](ai/index.md#configure-ai-access) |
 | **Updates** | Version, licence tier, and the update check |
 
 A search box at the top finds settings by keyword.

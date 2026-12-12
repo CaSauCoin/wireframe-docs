@@ -33,6 +33,8 @@ description: What is new in WireFrame EDA 2.1.0 back to 2.0.1 — an agent that 
 
 - **Your own key in every edition**, with DeepInfra or OpenRouter; DeepSeek V4.1 Flash by default.
 - MCP is for your own and your organisation's agents.
+- **MCP in every account.** Free has a monthly allowance of calls; [packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add more.
+- **Every MCP call counts**, a read as much as a change. A call refused before it runs — a tool the app does not offer, a call before you press Allow, a call when none are left — does not.
 
 ### Boards
 

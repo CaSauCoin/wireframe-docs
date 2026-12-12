@@ -81,10 +81,10 @@ Use this page to diagnose common release issues. Start with the check that match
 ## AI Copilot
 
 ??? question "How do I configure AI Copilot?"
-    Nothing to configure: sign in with a Pro or Max plan and the AI Copilot runs on **WireFrame AI**, paid from your plan's AI credit. **Preferences → AI Assistant** (or **AI settings...** in the Copilot menu) shows the credit left. See [AI Credit and Your Data](ai/models-and-credits.md).
+    Add your own model key (DeepInfra or OpenRouter) in **Preferences → AI Assistant**; your provider bills you for the model time. See [Your AI Model and Your Data](ai/models-and-credits.md).
 
 ??? question "AI Copilot is not responding"
-    Check the network connection, that you are signed in, the credit left in **Preferences → AI Assistant**, and the visible error message. Retry only after the current request has clearly stopped; repeated clicks can spend credit twice.
+    Check the network connection, that you are signed in, your model key in **Preferences → AI Assistant** (and what it has left at your provider), and the visible error message. Retry only after the current request has clearly stopped; repeated clicks can be billed twice.
 
 ??? question "Does Copilot edit the design automatically?"
     Treat every generated proposal as unverified design input. Review its component, connection, block, and analysis tabs before applying changes. Afterward, run the relevant ERC, DFM/DRC, and simulation checks.
