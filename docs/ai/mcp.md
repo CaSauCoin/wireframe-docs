@@ -296,13 +296,18 @@ Which ones are offered follows what is open — the board tools need a board, th
 
 Every call to a tool the app offers counts, a read as much as a change. It is a tool call your agent's own log shows — not one conversation, and not one connection — so you can count it yourself.
 
+**The Copilot is free to chat; agent work counts calls.** One MCP call is one tool call made by any AI agent: the one you connect, one WireFrame starts for you on your own Claude Code, Codex or agy, and Penalty, WireFrame's own agent, in the AI panel, in a `/pipeline` run or in a job your agent hands it. A conversation in which Penalty calls no tool counts nothing, and neither does checking on work already counted (`is_busy`, `job_status`). Your own clicks and commands are never counted.
+
 **Your own model key does not change the count.** The key pays your provider for the model's work, and only that. Your MCP calls come out of your account's monthly calls, packs or MCP Unlimited exactly as anyone's do: no call is free, uncounted or cheaper because the AI runs on your key.
 
 | What happens | MCP calls |
 |---|---|
-| Any tool your agent calls: `read_design`, `read_guide`, `design_status`, `is_busy`, `job_status`, the pipeline's tools, a change to the design, `list_projects`, `open_project`, `close_project` | 1 |
+| Any tool your agent calls: `read_design`, `read_guide`, `design_status`, `read_transcript`, the pipeline's tools, a change to the design, `list_projects`, `open_project`, `close_project` | 1 |
 | Any design tool through `call_tool`, one that reads and one that changes the design | 1 |
-| `ask_penalty`, `run_command` or `build_blocks` — WireFrame's agent does the work | 1; the job also uses your AI model, as it would in the panel |
+| `ask_penalty`, `run_command` or `build_blocks` — WireFrame's agent does the work | 1, and 1 more for each tool Penalty calls in the job; the job also uses your AI model, as it would in the panel |
+| Each tool Penalty calls in WireFrame: in the AI panel's chat or in a `/pipeline` run | 1 |
+| A chat with Penalty in which it calls no tool | 0 |
+| Checking on work already counted: `is_busy`, `job_status`, polling or stopping an `ask_penalty` job | 0 |
 | A call that ran and then answered with an error — a board that could not be saved, sheets that were not drawn | 1 |
 | Connecting, listing the tools, reading `wireframe://tools` or the catalogue | 0 |
 | A call refused before it ran: a tool the app does not offer right now, or a name that is not one of the 50; a call before you press **Allow**; WireFrame's agent busy; a job still running; no calls left | 0 |
@@ -312,7 +317,7 @@ A call that did its work and then failed still counts: the change, or the attemp
 
 **Each account has a monthly allowance.** Free gives 200 calls a month. An [MCP pack](https://wireframe.com.vn/pricing#mcp) adds calls for 30 days: 1,999 for $29, or 5,999 for $59. **MCP Unlimited** is $179 a month; from 30,000 calls in a billing period it slows your calls rather than cutting them off. The [pricing page](https://wireframe.com.vn/pricing#mcp) keeps them current. MCP is for your own agents and your organisation's, not for resale: see the [Terms](https://wireframe.com.vn/legal/terms#5-the-mcp-server).
 
-When the calls are spent, a call that would count is refused with a message that names packs, and nothing is changed. Buy a pack, or wait for the monthly reset.
+When the calls are spent, a call that would count is refused with a message that names packs, and nothing is changed. Penalty, in the panel, stops calling tools for the rest of its turn, says so, and answers in words; you can still chat with it. Buy a pack, or wait for the monthly reset.
 
 Calls are counted on your machine. WireFrame takes them from your account in small blocks (20 at a time on Free), reports how many it used every 10 calls, and settles when WireFrame quits, so a quit charges what was used, not a whole block. A block nobody settled, because the machine went to sleep, comes back by itself after a while.
 

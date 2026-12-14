@@ -22,7 +22,7 @@ Open the settings with **Preferences ▸ AI Assistant**, or the **⋮** menu of 
 | **Pro**, **Max** | Granted by agreement: the AI Copilot may also run on a monthly AI credit, and more devices |
 | **Enterprise** | By agreement |
 
-[MCP packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add calls for your own agent; they do not pay for model time. Your model key, in turn, pays for model time only: MCP calls count the same with it as without ([how calls are counted](mcp.md#how-calls-are-counted)). Current prices and device counts are on the [pricing page](https://wireframe.com.vn/pricing). The design tools — schematic, PCB, 3D, checks, simulation and fabrication export — never depend on the AI.
+[MCP packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add calls for your own agent; they do not pay for model time. Your model key, in turn, pays for model time only: MCP calls count the same with it as without ([how calls are counted](mcp.md#how-calls-are-counted)). **The Copilot is free to chat; agent work counts calls:** each tool the Copilot calls is one MCP call, as your own agent's are, and a conversation in which it calls no tool counts nothing. With no calls left, the Copilot still answers, in words. Current prices and device counts are on the [pricing page](https://wireframe.com.vn/pricing). The design tools — schematic, PCB, 3D, checks, simulation and fabrication export — never depend on the AI.
 
 ## What is sent, and where
 

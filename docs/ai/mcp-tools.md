@@ -8,7 +8,7 @@ When your agent connects to WireFrame, the bridge offers it **50 tools**. This p
 
 `wf-mcp-server --tools` prints the list as JSON and needs no WireFrame running, so it is a quick way to see what your copy has (where the bridge is: [Find the bridge](mcp-connect.md#find-the-bridge)). It prints all 50. A connected agent is offered them only while WireFrame is open and signed in — started without WireFrame, or with nobody signed in, the bridge offers none and says why.
 
-None of them runs until you press **Allow** in WireFrame's AI panel — see [Allow it in WireFrame](mcp-connect.md#allow-it-in-wireframe). Every call to a tool the app offers counts as an MCP call, a read as much as a change. With `ask_penalty`, `run_command` and `build_blocks`, Penalty's job also uses your AI model, as it would if you had typed the request in the panel. See [How calls are counted](mcp.md#how-calls-are-counted).
+None of them runs until you press **Allow** in WireFrame's AI panel — see [Allow it in WireFrame](mcp-connect.md#allow-it-in-wireframe). Every call to a tool the app offers counts as an MCP call, a read as much as a change, except `is_busy` and `job_status`, which only check on work already counted. With `ask_penalty`, `run_command` and `build_blocks`, Penalty's job also uses your AI model, as it would if you had typed the request in the panel, and each tool Penalty calls in the job counts as a call too. See [How calls are counted](mcp.md#how-calls-are-counted).
 
 ## The design tools behind `call_tool`
 
@@ -74,7 +74,7 @@ The design tools call_tool can run on this project, one line each. Pass `name` f
 
 ### `job_status`
 
-*Read-only. Counts as a call.*
+*Read-only. Not counted: it checks on work already counted.*
 
 The answer of a long tool that outlasted its call (optimize_layout, propose_layout, close_open_connections...). Says if it is still running, else gives its result. Omit `job` for the latest. `wait_s` waits up to 50 s first.
 
@@ -537,7 +537,7 @@ The conversation so far, newest last. Use it after a job timed out, or to see wh
 
 ### `is_busy`
 
-*Read-only. Counts as a call.*
+*Read-only. Not counted: it checks on work already counted.*
 
 Whether Penalty or the library match is still working. Poll this instead of guessing when a call reported that it was still running.
 
