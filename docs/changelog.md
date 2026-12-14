@@ -34,7 +34,7 @@ description: What is new in WireFrame EDA 2.1.0 back to 2.0.1 — an agent that 
 - **Your own key in every edition**, with DeepInfra or OpenRouter; DeepSeek V4.1 Flash by default.
 - MCP is for your own and your organisation's agents.
 - **MCP in every account.** Free has a monthly allowance of calls; [packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add more.
-- **Every MCP call counts**, a read as much as a change. A call refused before it runs — a tool the app does not offer, a call before you press Allow, a call when none are left — does not, and neither does checking on work already counted (`is_busy`, `job_status`).
+- **Every MCP call counts**, a read as much as a change. A call refused before it runs — a tool the app does not offer, a call before you press Allow, a call when none are left — does not, and neither does checking on work already counted (`is_busy`, `job_status`) or listing what is on offer (`list_design_tools`, `list_commands`).
 - **The Copilot is free to chat; agent work counts calls.** Each tool Penalty calls, in the AI panel, in a `/pipeline` run or in a job your agent hands it, is one MCP call, from the same balance as your own agent's. A conversation in which it calls no tool counts nothing; with no calls left, Penalty answers in words.
 
 ### Boards

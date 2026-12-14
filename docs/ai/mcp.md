@@ -309,7 +309,7 @@ Every call to a tool the app offers counts, a read as much as a change. It is a 
 | A chat with Penalty in which it calls no tool | 0 |
 | Checking on work already counted: `is_busy`, `job_status`, polling or stopping an `ask_penalty` job | 0 |
 | A call that ran and then answered with an error — a board that could not be saved, sheets that were not drawn | 1 |
-| Connecting, listing the tools, reading `wireframe://tools` or the catalogue | 0 |
+| Connecting, listing the tools, reading `wireframe://tools` or the catalogue, `list_design_tools`, `list_commands` | 0 |
 | A call refused before it ran: a tool the app does not offer right now, or a name that is not one of the 50; a call before you press **Allow**; WireFrame's agent busy; a job still running; no calls left | 0 |
 | A call refused after it was taken, because there was nothing to run it on — no design to read, no project open — or because the design tool it names does not exist | 0 |
 
