@@ -296,6 +296,8 @@ Which ones are offered follows what is open — the board tools need a board, th
 
 Every call to a tool the app offers counts, a read as much as a change. It is a tool call your agent's own log shows — not one conversation, and not one connection — so you can count it yourself.
 
+**Your own model key does not change the count.** The key pays your provider for the model's work, and only that. Your MCP calls come out of your account's monthly calls, packs or MCP Unlimited exactly as anyone's do: no call is free, uncounted or cheaper because the AI runs on your key.
+
 | What happens | MCP calls |
 |---|---|
 | Any tool your agent calls: `read_design`, `read_guide`, `design_status`, `is_busy`, `job_status`, the pipeline's tools, a change to the design, `list_projects`, `open_project`, `close_project` | 1 |

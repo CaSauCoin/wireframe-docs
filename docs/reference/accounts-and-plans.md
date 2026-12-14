@@ -36,7 +36,7 @@ To use another one, sign one out — from that computer, from **Account & usage*
 ## Plans
 
 - **Free** starts the first time you sign in **from the desktop app**, with no time limit: schematic, PCB layout, 3D, DRC and DFM, SPICE, the High-Speed Workbench and the Power Analyzer, and fabrication output.
-- **Every account** has the AI Copilot on your own model key (see [Your AI Model and Your Data](../ai/models-and-credits.md)) and MCP ([Use WireFrame from your own agent](../ai/mcp.md)) with a monthly allowance of calls; [packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add more. **Max** and **Pro** are granted by agreement, with more devices and an AI credit; **Enterprise** is by agreement.
+- **Every account** has the AI Copilot on your own model key (see [Your AI Model and Your Data](../ai/models-and-credits.md)) and MCP ([Use WireFrame from your own agent](../ai/mcp.md)) with a monthly allowance of calls; [packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add more. Your own model key pays for the model only: MCP calls count the same with it. **Max** and **Pro** are granted by agreement, with more devices and an AI credit; **Enterprise** is by agreement.
 - There is no trial.
 
 Prices and amounts are on the [pricing page](https://wireframe.com.vn/pricing). A plan's end date is counted on WireFrame's clock, not your computer's.
