@@ -1,10 +1,10 @@
 # Use WireFrame from your own agent
 
-WireFrame speaks the [Model Context Protocol](https://modelcontextprotocol.io), so the agent you already work in — Claude, Codex, Cursor, or any other MCP client — can design the board open in front of you. It gets 33 tools of its own, with which it opens or starts the project, writes the BOM and the wiring, draws the sheets and hands jobs to WireFrame's own agent; and through one of them the design tools WireFrame's Copilot works with: the placer and the layout optimiser, the router's stages, copper pours, the power and signal-integrity solvers, the board check. On a real project with its schematic and board open that is **117 tools**.
+WireFrame speaks the [Model Context Protocol](https://modelcontextprotocol.io), so the agent you already work in — Claude, Codex, Cursor, or any other MCP client — can design the board open in front of you. It gets 50 tools of its own, with which it opens or starts the project, follows the design's pipeline stage by stage, writes the brief, the BOM and the wiring, draws the sheets, writes the fab files, works with WireFrameShape and hands jobs to WireFrame's own agent; and through one of them the design tools WireFrame's Copilot works with: the placer and the layout optimiser, the router's stages, copper pours, the power and signal-integrity solvers, the board check. On a real project with its schematic and board open that is **more than a hundred tools**.
 
 It is not a second WireFrame. Every answer comes from the application you have open, on the project you have open, by the same code that answers the Copilot panel — an agent asking `score_board` over MCP gets the number the panel would show.
 
-> **Needs WireFrame 2.0.1 and a plan that includes MCP** — Pro, with 500 tool calls a month, or Max, with no monthly ceiling. It is not in Free. When both are in place, [connect your agent](mcp-connect.md). This page describes **WireFrame 2.0.3 and later**; 2.0.1 and 2.0.2 offer fourteen tools, call `ask_penalty` `chat`, and count every call, a read included.
+> **Every account has MCP.** Free gives you a monthly allowance of calls; [packs and MCP Unlimited](https://wireframe.com.vn/pricing#mcp) add more. Needs WireFrame 2.0.1 or later; [connect your agent](mcp-connect.md). This page describes **WireFrame 2.1.0**. 2.0.3 and 2.0.4 count only a call that changes the design or puts Penalty to work, and 2.0.1 and 2.0.2 offer fourteen tools and call `ask_penalty` `chat`.
 
 ![Claude Desktop starts the bridge, and the bridge talks to the WireFrame you have open](../img/ai/mcp-chain.png)
 
@@ -29,9 +29,9 @@ Ask in plain words; the agent picks the tool. A few things that work on a real b
 
 When you press **Allow**, your agent takes command of the design and WireFrame's own agent, Penalty, becomes its co-pilot.
 
-**Your agent designs.** It writes the BOM (`submit_bom`), binds and installs parts, writes the wiring (`submit_netlist`), splits the design into blocks and draws the sheets (`submit_blocks`), edits the drawn schematic (`edit_schematic`), and lays the board out with the design tools through `call_tool`. The reasoning is your agent's — Claude's, Codex's — and WireFrame supplies the measurements and the checks. None of it spends AI credits.
+**Your agent designs.** It writes the BOM (`submit_bom`), binds and installs parts, writes the wiring (`submit_netlist`), splits the design into blocks and draws the sheets (`submit_blocks`), edits the drawn schematic (`edit_schematic`), and lays the board out with the design tools through `call_tool`. The reasoning is your agent's — Claude's, Codex's — and WireFrame supplies the measurements and the checks. None of it uses an AI model of WireFrame's: the reasoning is your agent's.
 
-**It hands Penalty the jobs Penalty does well.** `ask_penalty` gives WireFrame's agent one bounded job — find candidates for a part, draft a symbol from a datasheet, review what your agent wrote — and `run_command` a slash command, such as `/layout place,route`. Penalty's turn spends your plan's AI credits exactly as it would if you had typed it in the panel, and the answer ends with what WireFrame measured it changing, part by part and net by net: Penalty's report is a claim, and that is the check.
+**It hands Penalty the jobs Penalty does well.** `ask_penalty` gives WireFrame's agent one bounded job — find candidates for a part, draft a symbol from a datasheet, review what your agent wrote — and `run_command` a slash command, such as `/layout place,route`. Penalty's turn uses your AI model exactly as it would if you had typed the request in the panel, and the answer ends with what WireFrame measured it changing, part by part and net by net: Penalty's report is a claim, and that is the check.
 
 A part your agent confirmed is protected from Penalty's work, and the record says the connected agent confirmed it, not a person.
 
@@ -59,7 +59,7 @@ Some changes wait for **you**. A high-speed patch or a power fix is applied only
 
 It works on one project at a time, the **active** one: it can open another project, start a new one or close one whose work is saved, and every other tool then works on the project now active. It never closes a project with unsaved changes — that choice stays yours. Some things it cannot do at all: it cannot export Gerbers (do that from the app), and only **one client** may be connected to a WireFrame at a time. A second one is told so and refused. Your agent's own subagents share its connection, so a reviewer can read the design while it works.
 
-## The 33 tools
+## The 50 tools
 
 What your agent sees when it connects — each one with its parameters is on the [MCP tool reference](mcp-tools.md):
 
@@ -68,6 +68,13 @@ What your agent sees when it connects — each one with its parameters is on the
 | `read_design` | The plan as it stands: every part with its binding and what blocks it, every net, the checkers' findings, the blocks and sheets; `pins` adds the real pin tables |
 | `read_guide` | How to design a board here, by topic — `start_here` first |
 | `design_status` | Is the design done? The checks in one answer, with `done` and what remains |
+| `pipeline_status` | Where the design stands, stage by stage — brief, architecture, parts, netlist, schematic, board, placement, routing, verification, mechanical, release — each gate judged by the engines' own checks |
+| `read_skill` | A stage's skill: who writes in it, its tools, its budget, the gate that ends it and how to do it well |
+| `pipeline_begin` | Enter a stage once every earlier gate passes; it keeps a checkpoint to go back to |
+| `pipeline_finish` | Leave the open stage; it is committed only when its gate passes |
+| `pipeline_request_change` | Send a finding to the stage that owns it, or close one that was fixed |
+| `pipeline_rollback` | Put a stage back to how the project stood when it began |
+| `write_brief` | Write the brief (MUST / ASSUMED / OPEN lines) and the architecture on their own; a BOM or netlist sent later keeps them |
 | `submit_bom` | Write the BOM; every row is checked and matched to the library |
 | `bind_part` | Bind one BOM row to the symbol and footprint you chose, overruling the matcher |
 | `install_part` | Get a part the library does not hold yet — by part number from WireFrame's published library and LCSC, or a `draft_part` draft |
@@ -82,6 +89,15 @@ What your agent sees when it connects — each one with its parameters is on the
 | `open_project` | Open a project, by its `.prjxml` or its folder, and make it the active one; already open, it only becomes active |
 | `new_project` | Create an empty project in a folder of its own and make it the active one |
 | `close_project` | Close an open project; refused while any of its sheets or boards has unsaved changes |
+| `wfe_wfs_link_status` | Where the board stands with WireFrameShape: published or not, whether the newest mechanical result was built on it, the checks and the next step |
+| `wfe_export_snapshot` | Put the board as it is in the exchange folder for WireFrameShape |
+| `wfe_export_bom` | Put the BOM in the exchange folder, one line per footprint; a part with no 3D model asks WireFrameShape to draw one |
+| `wfe_import_board_brief` | Take WireFrameShape's board brief — the case's outline, holes, fixed parts, keep-outs — into the board shape, once you say yes |
+| `wfe_read_mechanical_result` | WireFrameShape's result for the board: the enclosure, its cut-outs and standoffs, the checks, the clearance report and the STEP files |
+| `wfe_adopt_models` | Take in the 3D models WireFrameShape drew and set them on the parts, once you say yes |
+| `wfe_file_meeting_request` | File a request for the design meeting, once you say yes |
+| `wfe_link_lock` | Hold the exchange folder while WireFrame writes to it |
+| `wfe_link_unlock` | Let go of the exchange folder |
 | `ask_penalty` | Give WireFrame's own agent one bounded job; its answer ends with what WireFrame measured it changing |
 | `run_command` | Have WireFrame's agent run one of its slash commands, such as `/layout` or `/bom` |
 | `list_commands` | Every slash command offered right now, with what it does |
@@ -95,6 +111,7 @@ What your agent sees when it connects — each one with its parameters is on the
 | `build_blocks` | Have WireFrame's agent group the design into blocks and build the sheets from them |
 | `place_schematic` | Place the parts on the sheets, marking anything unresolved on the canvas; with `review_only` it only reports |
 | `update_pcb` | Push the schematic's netlist onto the board and save it |
+| `write_fab_outputs` | Write Gerbers, drill, BOM, pick-and-place and the assembly drawing into the project's fab/ folder, with the board they were made from |
 | `list_design_tools` | The design tools `call_tool` can run on this project, one line each, or one in full |
 | `job_status` | The answer of a long tool that outlasted its call, or that it is still running |
 | `call_tool` | Call one of the design tools below by name, with JSON arguments |
@@ -103,7 +120,7 @@ What your agent sees when it connects — each one with its parameters is on the
 
 ## The design tools
 
-Which ones are offered follows what is open — the board tools need a board, the planned-design tools a planned design, and `lookup_part_catalog` your own DigiKey or Mouser keys. On a real project with its schematic and board open there are 117. `list_design_tools` gives the list as it stands, one line each, and any one tool in full with its parameters; the resource `wireframe://tools` holds the same. Neither costs a call.
+Which ones are offered follows what is open — the board tools need a board, the planned-design tools a planned design, and `lookup_part_catalog` your own DigiKey or Mouser keys. On a real project with its schematic and board open there are more than a hundred. `list_design_tools` gives the list as it stands, one line each, and any one tool in full with its parameters; the resource `wireframe://tools` holds the same. Neither costs a call.
 
 ### Lay the board out
 
@@ -234,6 +251,8 @@ Which ones are offered follows what is open — the board tools need a board, th
 | `read_datasheet` | What a part's datasheet says on a topic, from the PDF WireFrame read |
 | `draft_part` | Draft a part — symbol and land — from the pin table research found |
 | `lookup_datasheet` | A part's datasheet URL and package from the library index |
+| `design_calc` | Work out a support part's value — LDO and buck parts, dividers, bulk and derated ceramic capacitors, pull-ups, LED resistors, crystal loads, RC filters — and say why; with `apply_to` it writes the value and its reason on that BOM row |
+| `check_part_mechanics` | Whether a land and its 3D body are the part, measured rather than read off names: contacts, pitch, rows, SMD or through-hole, the body on the board |
 | `lookup_part_catalog` | Ask DigiKey and Mouser about one part number, with your keys |
 | `lookup_lcsc` | Ask JLCPCB / LCSC: stock, price breaks, whether it is still sold |
 | `find_alternatives` | Other orderable parts that can do a planned row's job |
@@ -275,30 +294,34 @@ Which ones are offered follows what is open — the board tools need a board, th
 
 ## How calls are counted
 
-You pay for changes, not for looking. A call counts when it changes your design or puts WireFrame's own agent to work; reading, checking, analysing and trying a layout your agent does not apply are free, however often it looks. It is a tool call your agent's own log shows — not one conversation, and not one connection — so you can count it yourself.
+Every call to a tool the app offers counts, a read as much as a change. It is a tool call your agent's own log shows — not one conversation, and not one connection — so you can count it yourself.
+
+**The Copilot is free to chat; agent work counts calls.** One MCP call is one tool call made by any AI agent: the one you connect, one WireFrame starts for you on your own Claude Code, Codex or agy, and Penalty, WireFrame's own agent, in the AI panel, in a `/pipeline` run or in a job your agent hands it. A conversation in which Penalty calls no tool counts nothing, and neither does checking on work already counted (`is_busy`, `job_status`). Your own clicks and commands are never counted.
+
+**Your own model key does not change the count.** The key pays your provider for the model's work, and only that. Your MCP calls come out of your account's monthly calls, packs or MCP Unlimited exactly as anyone's do: no call is free, uncounted or cheaper because the AI runs on your key.
 
 | What happens | MCP calls |
 |---|---|
-| A change to the design: `new_project`, `submit_bom`, `bind_part`, `install_part`, `confirm_parts`, `confirm_all`, `submit_netlist`, `revise_design`, `submit_blocks`, `edit_schematic`, `resolve_erc`, `save_design`, `update_schematic`, `place_schematic`, `update_pcb` | 1 |
-| A design tool that changes the design, through `call_tool` (listed below) | 1 |
-| `ask_penalty`, `run_command` or `build_blocks` — WireFrame's agent does the work | 1, plus the AI credits its turn spends |
-| Any other design tool through `call_tool`: a layout proposed, evaluated or optimised and not applied, a solve, a check, a picture, a lookup | 0 |
-| `read_design`, `read_guide`, `design_status`, `job_status`, `list_design_tools`, `list_commands`, `read_transcript`, `is_busy` | 0 |
-| `stop`, `attach`, `new_session`, and `place_schematic` with `review_only` | 0 |
-| `list_projects`, `open_project`, `close_project` | 0 |
-| Connecting, listing the tools, reading `wireframe://tools` or a guide | 0 |
-| A call refused: no plan with MCP, the month's calls spent, WireFrame's agent busy, a job still running | 0 |
-| One of the 33 the app cannot offer right now, or a name that is not one of them | 0 |
+| Any tool your agent calls: `read_design`, `read_guide`, `design_status`, `read_transcript`, the pipeline's tools, a change to the design, `list_projects`, `open_project`, `close_project` | 1 |
+| Any design tool through `call_tool`, one that reads and one that changes the design | 1 |
+| `ask_penalty`, `run_command` or `build_blocks` — WireFrame's agent does the work | 1, and 1 more for each tool Penalty calls in the job; the job also uses your AI model, as it would in the panel |
+| Each tool Penalty calls in WireFrame: in the AI panel's chat or in a `/pipeline` run | 1 |
+| A chat with Penalty in which it calls no tool | 0 |
+| Checking on work already counted: `is_busy`, `job_status`, polling or stopping an `ask_penalty` job | 0 |
+| A call that ran and then answered with an error — a board that could not be saved, sheets that were not drawn | 1 |
+| Connecting, listing the tools, reading `wireframe://tools` or the catalogue, `list_design_tools`, `list_commands` | 0 |
+| A call refused before it ran: a tool the app does not offer right now, or a name that is not one of the 50; a call before you press **Allow**; WireFrame's agent busy; a job still running; no calls left | 0 |
+| A call refused after it was taken, because there was nothing to run it on — no design to read, no project open — or because the design tool it names does not exist | 0 |
 
-The design tools that count through `call_tool` are the ones that change the design: `apply_layout`, `apply_placement`, `propose_layout_intent`, `close_open_connections`, `restore_board`, `repeat_channel` with `commit: true`, `set_layout_rules`, `set_copper_layers`, `edit_zones`, `set_board_sides`, `edit_board_stack`, `apply_topology`, `apply_board_split`, `apply_approved_patch`, `rollback_revision`, `power_setup_rail`, `power_apply_approved_fix`, `add_vias`, `arrange_block` and `install_spice_model` — and `edit_board_shape` and `high_speed` whatever they are asked, because each can change the board as well as read it. Every other design tool only reads, measures or proposes, and is free.
+A call that did its work and then failed still counts: the change, or the attempt at it, was real. A call that was refused before any work, with an answer such as "No board is open" or a missing argument, is given back. `list_design_tools` gives the names `call_tool` accepts.
 
-A call that counts still counts when it answers with an error: it did the work of finding out. The one exception is `call_tool` naming a design tool that does not exist: nothing ran, the call is given back, and the answer ends "No call was counted." `list_design_tools`, which is free, gives the names.
+**Each account has a monthly allowance.** Free gives 200 calls a month. An [MCP pack](https://wireframe.com.vn/pricing#mcp) adds calls for 30 days: 1,999 for $29, or 5,999 for $59. **MCP Unlimited** is $179 a month; from 30,000 calls in a billing period it slows your calls rather than cutting them off. The [pricing page](https://wireframe.com.vn/pricing#mcp) keeps them current. MCP is for your own agents and your organisation's, not for resale: see the [Terms](https://wireframe.com.vn/legal/terms#5-the-mcp-server).
 
-**WireFrame 2.0.1 and 2.0.2 count every call**, a read such as `is_busy` included. Update to stop paying for reads.
+When the calls are spent, a call that would count is refused with a message that names packs, and nothing is changed. Penalty, in the panel, stops calling tools for the rest of its turn, says so, and answers in words; you can still chat with it. Buy a pack, or wait for the monthly reset.
 
-Calls are counted on your machine and reported to your account in blocks of 50, so the figure on your account page catches up when a block runs out or the agent disconnects. Whatever a block did not use goes back to you then — not at the end of the month — and a block nobody returned, because the machine went to sleep, comes back by itself after six hours.
+Calls are counted on your machine. WireFrame takes them from your account in small blocks (20 at a time on Free), reports how many it used every 10 calls, and settles when WireFrame quits, so a quit charges what was used, not a whole block. A block nobody settled, because the machine went to sleep, comes back by itself after a while.
 
-Pro's 500 calls are spent first, then an [MCP pack](https://wireframe.com.vn/pricing#mcp): 7,999 calls, valid twelve months, for a Pro account that runs out. Max has no monthly ceiling, under the fair-use limits in the [Terms](https://wireframe.com.vn/legal/terms#5-the-mcp-server).
+**WireFrame 2.0.3 and 2.0.4 count only changes**, and `ask_penalty`, `run_command` and `build_blocks`; reading is free in them. 2.0.1 and 2.0.2 count every call.
 
 ## Your design stays on your machine
 
@@ -307,7 +330,7 @@ The bridge your agent starts talks to WireFrame over a local socket in your own 
 ## Next
 
 - [Connect Claude, Codex, Cursor or another agent](mcp-connect.md)
-- [MCP tool reference](mcp-tools.md) — the 33 tools and their parameters
+- [MCP tool reference](mcp-tools.md) — the 50 tools and their parameters
 - [What waits for your approval](approvals.md)
 - [Copilot commands](commands.md) — what `run_command` can run
-- [AI credit & your data](models-and-credits.md) — what `ask_penalty` spends
+- [Your AI model & your data](models-and-credits.md) — what `ask_penalty` uses

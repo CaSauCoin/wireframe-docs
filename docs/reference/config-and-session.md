@@ -34,7 +34,7 @@ Open **Preferences → Preferences...** (++ctrl+comma++), pick a category on the
 | **Simulation** | Default analysis, transient defaults, engine executables |
 | **Libraries** | Library sources, online catalog, library cache folder |
 | **3D Viewer** | Board preview materials |
-| **AI Assistant** | WireFrame AI and your plan's AI credit left |
+| **AI Assistant** | Your model provider and key (and the AI credit left, on an account granted one) |
 | **Updates** | Version, licence tier, and update check |
 
 For an important project, restart WireFrame once and verify that the setting persists.

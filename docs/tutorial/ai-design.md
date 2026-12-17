@@ -38,7 +38,7 @@ brief_sha256: 79a30d082f3dddfa
 
 ## Before you start
 
-You need a new project, a Pro or Max plan (the AI Copilot runs on its AI credit — see [AI Credit and Your Data](../ai/models-and-credits.md)), suitable component libraries, and a simulation engine (ngspice is built in). Save the project before starting the request, then open **View → AI Copilot Chat** (++ctrl+space++).
+You need a new project, your own model key in AI Settings (see [Your AI Model and Your Data](../ai/models-and-credits.md)), suitable component libraries, and a simulation engine (ngspice is built in). Save the project before starting the request, then open **View → AI Copilot Chat** (++ctrl+space++).
 
 ## 1. State measurable requirements
 
