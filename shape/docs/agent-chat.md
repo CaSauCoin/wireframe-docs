@@ -6,12 +6,21 @@ description: "Talk to Penalty or a coding agent you already use (Claude Code, Co
 
 Agent chat is a side panel where you ask an AI agent to work on the open design. It can be Penalty, WireFrame's own agent, a coding agent you already use (Claude Code, Codex, Google Antigravity and others), or a model behind an endpoint you choose, such as Ollama. Desktop app only.
 
-<!-- shot: agent-chat/panel — the Penalty panel docked on the right of a design, with a short conversation, one tool card, the "N changes, one undo step" line and the composer with the View, Selection and @ Pick chips -->
+<img class="dark-ui" src="assets/wfs/agent-chat/panel.png" alt="WireFrameShape with the Microcontroller Board open and the Penalty panel docked at the right: one question, a tool step and the answer" width="1280" height="800">
+<img class="light-ui" src="assets/wfs/agent-chat/panel.light.png" alt="WireFrameShape with the Microcontroller Board open and the Penalty panel docked at the right: one question, a tool step and the answer" width="1280" height="800">
+
+| | Part | What it is for |
+|:-:|---|---|
+| <span class="callout-num">1</span> | **Agent** | The agent answering; click to switch to another |
+| <span class="callout-num">2</span> | **Status** | Where it runs, its model, and whether it is ready |
+| <span class="callout-num">3</span> | **Tool step** | Each thing the agent did; **Details** opens it |
+| <span class="callout-num">4</span> | **Answer** | The agent's reply |
+| <span class="callout-num">5</span> | **Message box** | Your request, with **View**, **Selection**, **@ Pick** and the paper clip |
 
 ## Open the panel
 
 1. Click the **Penalty** icon in the application bar, or press ++ctrl+shift+a++ (++cmd+shift+a++ on a Mac).
-2. Or open **View settings** (last button of the navigation bar) › **Agent chat**.
+2. Or open **View settings** (last button of the navigation bar) › **Penalty chat panel**.
 3. Type a request in the message box and press ++enter++. Sending a message connects the agent; there is no Connect button.
 
 All AI settings are on one page, **Preferences › Penalty**.
@@ -19,14 +28,23 @@ All AI settings are on one page, **Preferences › Penalty**.
 | Setting | Default | What it does |
 |---|---|---|
 | **Show AI features** | on | Master switch. Off hides every AI button, shortcut, menu entry and panel. |
-| **Connect the last-used agent when WireFrameShape starts** | off | Starts your last agent at launch. |
+| **Connect the last agent at start** | off | Starts your last agent at launch. |
 | **Keep one chat across design tabs** | off | One conversation for all tabs. |
 
-Drag the panel's header to the other side to dock it, or use the pop-out button for its own window. **Minimise** and **Close** (×) do not stop the agent; **Stop** does.
+Drag the panel's header to the other side to dock it, or use the pop-out button for its own window. **Minimize** and **Close** (×) do not stop the agent; **Stop** does.
 
 ## Pick an agent
 
-<!-- shot: agent-chat/agents — Preferences › Penalty › Agents: the list with Penalty first, an installed coding agent and an endpoint, each with its version or model, signed-in state, Test and Default -->
+<img class="dark-ui" src="assets/wfs/agent-chat/agents.png" alt="The Penalty panel's agent menu: a Google Antigravity account, Penalty, Claude Code and Codex installed on this computer, and an Ollama model" width="1280" height="800">
+<img class="light-ui" src="assets/wfs/agent-chat/agents.light.png" alt="The Penalty panel's agent menu: a Google Antigravity account, Penalty, Claude Code and Codex installed on this computer, and an Ollama model" width="1280" height="800">
+
+| | Part | What it is for |
+|:-:|---|---|
+| <span class="callout-num">1</span> | **Antigravity accounts** | Google Antigravity, signed in on this computer |
+| <span class="callout-num">2</span> | **Penalty** | WireFrame's own agent; **Sign in** when you are signed out |
+| <span class="callout-num">3</span> | **Coding agents** | The ones found on this computer, with their state |
+| <span class="callout-num">4</span> | **Your own endpoint** | Here a model running in Ollama on this computer |
+| <span class="callout-num">5</span> | **Manage runners…** | Opens **Preferences › Runners** |
 
 | Agent | What you need | Who pays |
 |---|---|---|
@@ -43,7 +61,7 @@ Every agent's tool calls also count as MCP calls on your WireFrame account: the 
 Penalty is listed first and runs DeepSeek V4.1 Flash, with no model to choose.
 
 1. Open **Preferences › Penalty**.
-2. In the Penalty card, choose **DeepInfra** or **OpenRouter**.
+2. In the Penalty card, set **Paid by** to **DeepInfra** or **OpenRouter**.
 3. Press **Get a key**, paste the key and press **Save**.
 4. Press **Test** to check it.
 
@@ -64,18 +82,18 @@ WireFrameShape finds agents that speak the [Agent Client Protocol](https://agent
 | Mistral Vibe | `uv tool install mistral-vibe` |
 | XAI Grok | The [Grok Build installer](https://docs.x.ai/build/overview), then `grok login` |
 
-Choose the default under **Preferences › Penalty › Agents**.
+Choose the default with **Make default** under **Preferences › Penalty › Agents**.
 
 If an agent is not signed in, the panel shows **Sign in to the agent**. Copy the command it shows, run it in a terminal, then press **I've signed in: connect again**. Codex opens its sign-in in your browser. What you typed is sent once the agent is ready.
 
 ### Add your own
 
-Choose **Add agent…** in the agent menu (**⋯**), then pick one. **Installed agent** makes your own entry for an installed agent, for example with other arguments.
+Choose **Add agent…** under **Preferences › Penalty › Agents**, then pick a **Kind**. **Installed agent** makes your own entry for an installed agent, for example with other arguments.
 
 | Kind | Use it for |
 |---|---|
 | **Custom command** | Any program that speaks the protocol, such as `my-agent --acp` |
-| **OpenAI-compatible API** | Ollama, LM Studio, OpenAI, Mistral, Gemini, OpenRouter, DeepSeek and others, or a custom URL |
+| **API endpoint** | Ollama, LM Studio, OpenAI, Mistral, Gemini, OpenRouter, DeepSeek and others, or a custom URL, over the OpenAI-compatible or Anthropic-compatible API |
 
 An endpoint's key goes into your system keychain, never into WireFrameShape's settings.
 
@@ -93,7 +111,7 @@ An endpoint's key goes into your system keychain, never into WireFrameShape's se
 | Text files (up to 256 KB) | Added to the message text |
 | CAD files (STEP, IGES, FreeCAD, Rhino, STL, 3MF, OBJ, glTF) | Imported into the design at once as components. Undo removes them. |
 
-While the agent works, ++enter++ queues your message. **Send now** (++ctrl+enter++) sends the queue at once. **Stop** (++esc++) stops the agent and keeps the queue. **New chat** (++ctrl+shift+l++) clears the conversation and leaves the undo history alone.
+While the agent works, ++enter++ queues your message. **Send now** (++ctrl+enter++) sends the queue at once. **Stop** (++esc++) stops the agent and keeps the queue. **New conversation** (++ctrl+shift+l++) clears the conversation and leaves the undo history alone.
 
 If you change the design yourself between two messages, the agent is told before your next one. Conversations are saved per design.
 
@@ -102,10 +120,10 @@ If you change the design yourself between two messages, the agent is told before
 | It can | It can't |
 |---|---|
 | Read the design: list commands, inspect features, sketches and parameters, measure, take pictures of the view | Click the interface, change settings, quit or drive the chat itself |
-| Run any modelling command, alone or in a batch, with changes showing as they happen | Save, open, export or import files without your Allow, unless you chose **Allow everything** |
+| Run any modelling command, alone or in a batch, with changes showing as they happen | Save, open, export or import files without asking you, unless you chose **Do everything** |
 | Show each tool call as a card you can open | Use your claude.ai connectors, your own MCP servers or its own shell, file and web tools in the chat |
 
-The agent reaches the design only through WireFrameShape's own tools (the [MCP server](mcp.md)). In **Preferences › Penalty**, untick **Unlimited** to cap the changes per message (it starts at 24). Reading does not count.
+The agent reaches the design only through WireFrameShape's own tools (the [MCP server](mcp.md)). In **Preferences › Penalty**, set **Changes per message** to **Limited** to cap the changes per message (it starts at 24). Reading does not count.
 
 Nothing outside the window can send messages, approve, or add agents for you.
 
@@ -117,11 +135,21 @@ Set the rule under **Preferences › Penalty › Permissions**, or in the **⋯*
 
 | Mode | What runs without asking |
 |---|---|
-| **Ask every time** | Nothing. Every change and file action waits for **Allow**, **Always allow** or **Deny**. |
-| **Auto-allow model edits** (default) | Modelling commands. Saving, opening, exporting, importing, a new design, any command given a file name, and undoing past the start of your message still ask. |
-| **Allow everything** | Everything, including saving, overwriting and replacing your design. The page warns you. |
+| **Ask first** | Nothing. Every change and file action waits for **Allow once**, **Always allow** or **Deny**. |
+| **Make edits** (default) | Modelling commands. Saving, opening, exporting, importing, a new design, any command given a file name, and undoing past the start of your message still ask. |
+| **Do everything** | Everything, including saving, overwriting and replacing your design. The page warns you. |
 
-**Always allow** remembers that command for that agent. The page lists these, with **Reset**. A call to an installed plugin always waits for **Allow** or **Deny**, in every mode.
+<img class="dark-ui" src="assets/wfs/agent-chat/permission.png" alt="The panel asking Allow the agent to do this? before it changes a parameter, with Deny, Always allow and Allow once" width="1280" height="800">
+<img class="light-ui" src="assets/wfs/agent-chat/permission.light.png" alt="The panel asking Allow the agent to do this? before it changes a parameter, with Deny, Always allow and Allow once" width="1280" height="800">
+
+| | Part | What it is for |
+|:-:|---|---|
+| <span class="callout-num">1</span> | **The question** | The agent waits until you answer |
+| <span class="callout-num">2</span> | **What it will run** | The command it asks for |
+| <span class="callout-num">3</span> | **Deny** | Refuse; the agent is told |
+| <span class="callout-num">4</span> | **Always allow / Allow once** | Let it run this time, or every time for this agent |
+
+**Always allow** remembers that command for that agent. The page lists these, with **Reset**. A call to an installed plugin always waits for your answer, in every mode.
 
 A coding agent's own tools (its shell, its file edits) follow the agent's own mode, picked in the panel's header.
 
@@ -129,7 +157,7 @@ A coding agent's own tools (its shell, its file edits) follow the agent's own mo
 
 Most messages are answered in one conversation. Stages are for work one turn does not carry: several parts that must fit each other, an enclosure around a board, a mechanism, or a check of manufacturability, material or strength.
 
-The stages are off by default. Turn them on with **Plan, check and repair larger jobs** on the AI page of Preferences; it applies from the next chat.
+The stages are off by default. Turn them on with **Plan, check and repair larger jobs** under **Preferences › Penalty › Connecting**; it applies from the next chat.
 
 | Stage | What it does | Changes the design |
 |---|---|---|
@@ -158,7 +186,5 @@ The agent also reads text you did not write: names inside a design or an importe
 A design meeting puts WireFrameShape's Penalty (the mechanics seat) and WireFrameEDA's Penalty (the electronics seat) at one table with a moderator and you, the chair. The seats state requirements with measured numbers and challenge each other. The moderator writes two or three options per question with a recommendation. Only you decide.
 
 The Penalty panel shows a card with the agenda, who is speaking and the budget. Each option has **Choose** and **Veto**; you can also **Defer** an item or add a requirement. When every item is settled, you approve the minutes. Decisions sent by an agent wait for your own click on **Confirm**.
-
-<!-- shot: agent-chat/meeting — the meeting card: agenda rail on the left, two options side by side with Choose and Veto, the moderator's recommendation -->
 
 The first time an outside conductor (the room plugin) asks Penalty to sit as the mechanics seat, a card asks you to **Allow the meeting** or **Decline**. The seat only reads and measures, and each turn spends your AI model's tokens. **Revoke** stops it. See [MCP](mcp.md) for the connection.

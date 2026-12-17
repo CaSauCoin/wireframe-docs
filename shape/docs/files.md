@@ -58,8 +58,6 @@ Every imported file comes in as a new component named after the file, so its bod
 
     **Convert Mesh** rebuilds a closed mesh as a solid. **Surface › Mesh › Reduce Mesh** makes a separate, simpler copy from a percentage or a triangle count.
 
-<!-- shot: files/import-assembly — an imported STEP assembly in the browser as nested components -->
-
 ## Save
 
 Saves are safe against a crash: you keep either the old file or the new one, and the replaced version is kept as `<file>.bak`. A design opened through a symbolic link is saved into the file the link points to.
@@ -154,7 +152,6 @@ A design on a network share or in a synced folder (Dropbox, OneDrive, Syncthing,
 |---|---|
 | Open elsewhere | A small `.~<file>.lock` file sits beside the design. Opening it says so: **Open Read-Only**, **Open Anyway** or **Cancel** |
 | Changed on disk | If another program wrote the file since you opened it, **Save** asks: **Save a Copy** (default), **Overwrite** or **Cancel** |
-
 
 ## Designs in Git
 

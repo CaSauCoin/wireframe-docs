@@ -21,16 +21,27 @@ controls.
 ## Set it up
 
 1. Start your server and load or download the model you want to use.
-2. In WireFrameShape, open **Preferences > Penalty > Add agent…** and choose the
-   **OpenAI-compatible API**. Choose Ollama, LM Studio, or a custom URL.
+2. In WireFrameShape, open **Preferences › Penalty › Agents › Add agent…**, choose
+   **API endpoint** and the **OpenAI-compatible API**. As **Preset**, choose Ollama, LM Studio, or a custom URL.
 3. Enter the server's base URL, such as `http://localhost:11434/v1` for Ollama,
-   and the model name. Use **Test**, then add the endpoint.
+   and the model name. Use **Test**, then press **Add**.
 4. Open **Penalty** and select your endpoint. Choose the model in the model
    list if the server provides one.
-5. Choose permissions in Preferences or the chat's permission menu:
-   **Ask** asks before changes and file actions; **Edits** allows model edits but
-   still asks before file actions and replacing the design; **All** allows actions
-   without approval, including saving, overwriting, and replacing the design.
+5. Choose permissions under **Preferences › Penalty › Permissions** or in the panel's **⋯** menu:
+   **Ask first** asks before changes and file actions; **Make edits** allows model edits but
+   still asks before file actions and replacing the design; **Do everything** never asks,
+   including for saving, overwriting, and replacing the design.
+
+<img class="dark-ui" src="assets/wfs/local-models/endpoint.png" alt="The Add agent dialog for an API endpoint, with the Ollama preset and the base URL http://localhost:11434/v1" width="550" height="510">
+<img class="light-ui" src="assets/wfs/local-models/endpoint.light.png" alt="The Add agent dialog for an API endpoint, with the Ollama preset and the base URL http://localhost:11434/v1" width="550" height="510">
+
+| | Part | What it is for |
+|:-:|---|---|
+| <span class="callout-num">1</span> | **Preset** | Ollama, LM Studio or a custom URL |
+| <span class="callout-num">2</span> | **Base URL** | Where your server listens |
+| <span class="callout-num">3</span> | **Model** | Pick from the models the server offers |
+| <span class="callout-num">4</span> | **API key** | Leave empty for a server on your computer |
+| <span class="callout-num">5</span> | **Test** | Checks the server answers before you add it |
 
 ## Which models work?
 

@@ -170,7 +170,6 @@ Preferences hold the theme, layout, units, mouse preset and autosave.
 | **Help › Messages…** | Every message of the session, with **Copy all** |
 | **Help › Keyboard Shortcuts** | Lists every key; **File › Keyboard Shortcuts** changes them |
 
-
 ## Workspace layout {#workspace-layout}
 
 These settings change how the panels sit in the window.

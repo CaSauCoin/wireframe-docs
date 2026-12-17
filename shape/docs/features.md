@@ -18,8 +18,6 @@ Extrude pushes a sketch profile into a solid.
 <video class="dark-ui" src="assets/wfs/features/extrude.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Extruding the sketch&#x27;s profile: clicking it, dragging the arrow, then typing 12 and pressing Enter" preload="metadata"></video>
 <video class="light-ui" src="assets/wfs/features/extrude.light.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Extruding the sketch&#x27;s profile: clicking it, dragging the arrow, then typing 12 and pressing Enter" preload="metadata"></video>
 
-<!-- shot: features/extrude-dialog — the Extrude dialog with Profiles, Distance, Direction and Operation rows, a profile selected and the preview showing -->
-
 | Option | What it does |
 |---|---|
 | Direction | One side, two sides (a distance each) or symmetric (the distance is the total thickness) |
@@ -85,8 +83,6 @@ Hole drills where you pick a planar face.
 
 <video class="dark-ui" src="assets/wfs/features/hole.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Placing a 4 mm hole on the floor of the box beside the tube" preload="metadata"></video>
 <video class="light-ui" src="assets/wfs/features/hole.light.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Placing a 4 mm hole on the floor of the box beside the tube" preload="metadata"></video>
-
-<!-- shot: features/hole-dialog — the Hole dialog with the section drawing, Hole Tap Type, Size, Fit and the two Reference rows -->
 
 | Hole Tap Type | What it makes |
 |---|---|
@@ -178,8 +174,6 @@ Two aids in the view, both off by default.
 Section Analysis cuts the view, not the design. It changes no geometry and is not saved with the design, but each change is an undo step.
 
 A section has up to six planes. Each hides what lies beyond it, and cut faces are hatched, each plane at its own angle.
-
-<!-- shot: features/section-analysis — the Section Analysis dialog on a box with one plane, the cut faces hatched and the Saved sections list -->
 
 | To do this | Do this |
 |---|---|

@@ -2,6 +2,42 @@
   "schema": "wireframeshape.doc_assets.v1",
   "assets": [
     {
+      "path": "agent-chat/agents.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer, 1280x800) showing the Penalty panel's agent menu open, listing the Antigravity account, Penalty, the installed coding agents and an Ollama endpoint agent, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "agent-chat/agents.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer, 1280x800) showing the Penalty panel's agent menu open, listing the Antigravity account, Penalty, the installed coding agents and an Ollama endpoint agent, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "agent-chat/panel.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer, 1280x800) showing the Penalty chat panel docked at the right of the window beside the open Microcontroller Board, after one question answered by a local model endpoint with one tool step, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "agent-chat/panel.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer, 1280x800) showing the Penalty chat panel docked at the right of the window beside the open Microcontroller Board, after one question answered by a local model endpoint with one tool step, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "agent-chat/permission.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer, 1280x800) showing the Penalty panel asking for permission before a change to the design, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "agent-chat/permission.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer, 1280x800) showing the Penalty panel asking for permission before a change to the design, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
       "path": "assemblies/components.light.mp4",
       "author": "WireFrameShape contributors",
       "what": "original screen recording of WireFrameShape 1.0.1 (light theme, software renderer) making components from two original hinge-leaf bodies, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py --light",
@@ -161,6 +197,30 @@
       "path": "introduction/rc2-car.jpg",
       "author": "WireFrameShape contributors",
       "what": "render of WireFrameShape itself: the RC-2 off-road RC car (rev C, D2 body in the L3 livery), one design file per part, rendered by WireFrameShape 1.0.1 at 1920x1080 and scaled to 1280x720; replaces the SolidCraft sample plate picture",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "local-models/endpoint.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer, 550x510) showing the Add agent dialog on the API endpoint kind with the Ollama preset: the base URL and model fields of a local model, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "local-models/endpoint.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer, 550x510) showing the Add agent dialog on the API endpoint kind with the Ollama preset: the base URL and model fields of a local model, with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "mcp/connect.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer, 690x170) showing Preferences, Penalty page, scrolled to Agents through MCP with the Let AI agents connect switch and the Connect AI assistants button (the port row and the capture run's --control note cut out), with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py --light",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "mcp/connect.png",
+      "author": "WireFrameShape contributors",
+      "what": "screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer, 690x170) showing Preferences, Penalty page, scrolled to Agents through MCP with the Let AI agents connect switch and the Connect AI assistants button (the port row and the capture run's --control note cut out), with original numbered callouts (digits set in DejaVu Sans Bold), captured with examples/demo/doc_shots.py",
       "licence": "MIT OR Apache-2.0"
     },
     {

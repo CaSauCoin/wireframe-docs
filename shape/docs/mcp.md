@@ -23,13 +23,19 @@ Get your AI app to see WireFrameShape in a few clicks.
 
 1. Install WireFrameShape, open it and sign in to your WireFrame account.
 2. Check **Preferences › Penalty › Agents through MCP › Let AI agents connect**. It is on for a new install.
-3. Choose **Help › Connect AI assistants**.
+3. Press **Connect AI assistants…** in the same section.
 4. Restart your AI app.
 5. Keep WireFrameShape open. Started without it, the bridge offers no tools and does not look again until the app restarts it.
 
-<!-- shot: mcp/connect — the Help › Connect AI assistants dialog -->
+<img class="dark-ui" src="assets/wfs/mcp/connect.png" alt="Preferences, Agents through MCP: Let AI agents connect, ticked and listening, and the Connect AI assistants button" width="690" height="170">
+<img class="light-ui" src="assets/wfs/mcp/connect.light.png" alt="Preferences, Agents through MCP: Let AI agents connect, ticked and listening, and the Connect AI assistants button" width="690" height="170">
 
-The same setup runs by itself when WireFrameShape starts, and the app says once which clients it connected. **Preferences › Penalty › Make WireFrameShape available to AI apps on this computer** turns it off and removes the entries.
+| | Part | What it is for |
+|:-:|---|---|
+| <span class="callout-num">1</span> | **Let AI agents connect** | On: agents can reach the open window |
+| <span class="callout-num">2</span> | **Connect AI assistants…** | Adds WireFrameShape to the AI apps it finds |
+
+The same setup runs by itself when WireFrameShape starts, and the app says once which clients it connected. **Preferences › Penalty › Connecting › Add WireFrameShape to AI apps** turns it off and removes the entries.
 
 | Client | File the app edits |
 |---|---|
@@ -58,7 +64,7 @@ Where the bridge is, and what to give your client:
 | macOS `.dmg` | `/Applications/WireFrameShape.app/Contents/MacOS/wfs-mcp-server` |
 | Linux `.deb` | `wfs-mcp-server` |
 
-The bridge takes no arguments and no environment variables.
+The bridge needs no arguments and no environment variables.
 
 === "Claude Code"
 

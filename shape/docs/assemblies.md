@@ -37,8 +37,6 @@ Each body becomes a component. The first is grounded and stays put while the oth
 <video class="dark-ui" src="assets/wfs/assemblies/joint.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Creating a revolute joint between the barrel ends of Leaf B and Leaf A, flipping Leaf B so it lies beside Leaf A, then OK" preload="metadata"></video>
 <video class="light-ui" src="assets/wfs/assemblies/joint.light.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Creating a revolute joint between the barrel ends of Leaf B and Leaf A, flipping Leaf B so it lies beside Leaf A, then OK" preload="metadata"></video>
 
-<!-- shot: assemblies/joint-dialog — the Joint dialog with Component 1 and 2, the joint type list, Flip, Offset, Angle and Limits -->
-
 A joint moves one component against another, so its two picks must be on different components. For bodies of one component (a STEP import), the dialog offers **Create Components from Bodies**.
 
 ## Move and drive a joint
@@ -172,7 +170,6 @@ The trace is kept as a 3D sketch spline (**Motion Trace1**, ...) that can serve 
 | **Quantity** | Value, velocity or acceleration |
 | **Check collisions** | Lists pairs of parts that pass through each other, with the steps |
 
-
 ## Check clearance
 
 **Interference** shows overlapping volumes in red and lists pairs closer than its **Clearance**. Mesh bodies (STL, 3MF, OBJ) are not checked, and the result lists them.
@@ -248,8 +245,6 @@ The filter narrows the search to the kinds you tick. **Select all** selects what
 ## Secondary joint alignment
 
 **Alignment 1** and **Alignment 2** fix the turn of a joint about its axis. Pick a planar face, a straight or circular edge, a cylindrical face's axis, a sketch line, or a construction axis or plane on the same occurrence as that side's primary origin.
-
-<!-- shot: assemblies/alignment — the Joint dialog with Alignment 1 and 2 filled in and a hole rim showing the Circle center alignment marker -->
 
 1. Choose the primary origins.
 2. Click **Alignment 1** (moving component), hover to preview, click to confirm.

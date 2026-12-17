@@ -19,8 +19,6 @@ Its closed loops become profiles that solid features use.
 Right-clicking a plane, in the view or the browser, also offers **Create Sketch**.
 **Finish Sketch** returns to the model. **Cancel Sketch** returns without keeping what changed.
 
-<!-- shot: sketching/plane-pick — the origin planes lit up while New Sketch waits, one plane highlighted under the pointer -->
-
 ## Draw shapes
 
 Draw a first outline: a 60 × 40 mm rectangle with a 12 mm hole.
@@ -107,8 +105,6 @@ All of these are in **Preferences › Sketch**.
 
 In an assembly a new sketch belongs to the active component. Preferences › Interface › **Origin plane names** shows Top, Front and Right instead of XY, XZ and YZ.
 
-<!-- shot: sketching/preferences — Preferences › Sketch page showing the settings above -->
-
 **Plane Through Axis And Point** (Model › Construct): pick an axis, then a point off it. The plane follows its references and can hold a sketch.
 
 ## Drawing tools
@@ -145,7 +141,6 @@ Once a shape's first point is down, value boxes follow the cursor. Type into the
 | ++shift++ | Prefer a line midpoint |
 | ++ctrl++ or ++alt++ (++cmd++ or ++option++) | Stop snapping for that gesture |
 
-
 ## Construction lines
 
 Draw infinite reference lines.
@@ -170,8 +165,6 @@ Add letters to a sketch.
 | Follow a curve | Give the text a **Path**; that curve becomes construction |
 
 Text uses the built-in font (Liberation Sans) unless you pick another installed font; restart WireFrameShape after installing fonts. Height and position accept expressions, so text follows parameters.
-
-<!-- shot: sketching/edit-text — the Edit Text dialog with Font, height and angle fields -->
 
 ## Project model edges
 
@@ -257,4 +250,3 @@ Mirror, Pattern and Offset share one tool window. Click an input to change it; c
 
 Deleting a seed, copy or pattern relation breaks the association.
 
-<!-- shot: sketching/pattern-window — the circular pattern tool window with its inputs and a green preview -->

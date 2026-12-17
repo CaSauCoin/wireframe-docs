@@ -31,8 +31,6 @@ To add a parameter:
 
 The **Filter** box matches a name, expression, comment or group, and the starts of a name's words: `toodia` finds `tooth_outward_flange_diameter`.
 
-<!-- shot: parameters/filter — the Filter box narrowing the list with autocomplete open -->
-
 ## Writing expressions
 
 An expression can use other parameters, units and functions.
@@ -59,7 +57,6 @@ In a sketch dimension's value box:
 2. Single-click another driving dimension to insert its name. If the box holds only a number, the name replaces it; otherwise it goes at the cursor.
 3. Add arithmetic such as `/ 2` for a dependent dimension.
 4. Press **Enter** to apply or **Escape** to cancel.
-
 
 ### Name a value as you type it
 

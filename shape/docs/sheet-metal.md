@@ -21,7 +21,6 @@ The **SHEET METAL** tab is always available. **Convert to Sheet Metal** is in MO
 | **Recognize Sheet Metal** | Reads a body that is sheet metal already as one sheet |
 | **Create Flat Pattern** | Flat part with bend lines and bend table; exports DXF or CSV |
 
-
 ## Step 1: base flange
 
 Start a tray: a plate with a flange up each long side.
@@ -48,8 +47,6 @@ Each flange bends up at the rule's radius.
 <video class="dark-ui" src="assets/wfs/sheet-metal/flange.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Edge flanges 20 mm high from the plate&#x27;s two long top edges" preload="metadata"></video>
 <video class="light-ui" src="assets/wfs/sheet-metal/flange.light.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Edge flanges 20 mm high from the plate&#x27;s two long top edges" preload="metadata"></video>
 
-<!-- shot: sheet-metal/flange-dialog — the Flange dialog with Height, Height From, Bend Position and Corner Relief Shape -->
-
 ## Step 3: flat pattern
 
 Lay the part flat for cutting.
@@ -71,8 +68,6 @@ At the top of **Sheet Metal Rules**, the **Standard library** has stock thicknes
 4. Click **OK** to add it to the design.
 
 The gauge is only a label; the rule keeps the thickness. The bend radius stays the rule's own. For 5052-H32 and 6061-T6 the manager warns when it is under the published minimum. The K-factor is an estimate from the **Bend method** (air bending, bottoming or coining); a value your shop measured is better.
-
-<!-- shot: sheet-metal/rules-manager — Sheet Metal Rules with the Standard library, Material, Sizes, Thickness and Bend method -->
 
 **Import pack…** reads a JSON or CSV file of rules; **Export pack…** writes them.
 
@@ -101,7 +96,6 @@ A copy of a sheet metal body is sheet metal too. **Mirror** makes the opposite h
 | **Outer Sharp** (default) | The outer virtual sharp, where the base's and flange's outer faces meet |
 | **Inner Sharp** | The inner virtual sharp |
 | **Tangent** | For bends past 90°: the line square to the flange touching the outside of the bend |
-
 
 **Bend Position** sets how far inside the picked edge the base is cut back.
 
@@ -140,7 +134,6 @@ Give each flange of one feature its own angle and height.
 In the Flange dialog, picking more than one edge shows a row per edge with an angle and a height box; an empty box takes the feature's value. This is how to close a corner between flanges at different angles, because flanges of separate features don't close toward each other.
 
 **Split Edge** divides an edge into segments, each with its own angle, height and side.
-
 
 ## Further bends and Path Flange
 
@@ -200,8 +193,6 @@ Export the flat part for a shop.
 | **One file per body** | With several sheet bodies, one file each |
 
 Each bend has its bend angle and its included angle. Lengths are in millimetres, angles in degrees. A bend that cut-outs split gets a row for each piece.
-
-<!-- shot: sheet-metal/export-dialog — the save picker for the flat pattern DXF and bend table with the export options -->
 
 ## DXF layers
 

@@ -15,8 +15,6 @@ Switch between the 1D and 2D Timeline with the view button.
 
 The 2D Timeline shows only at the bottom of the window. With the history on the left or in the browser, the button is off. WireFrameShape remembers your choice.
 
-<!-- shot: timeline-2d/overview — the 2D Timeline with three component rows, a selected feature and its corridor -->
-
 ## Panel options
 
 Click the settings button (the sliders) in the header. A check mark shows what is on.
