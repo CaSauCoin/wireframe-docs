@@ -2,8 +2,8 @@
 #
 # The guide is drawn by the website (wireframe-auth/app/docs_site.py) with the
 # site's own header, footer and theme, and published at
-# https://wireframe.com.vn/docs/. A page's URL is its path here:
-#   pcb/routing.md -> /docs/pcb/routing/      pcb/index.md -> /docs/pcb/
+# https://wireframe.com.vn/eda/docs/. A page's URL is its path here:
+#   pcb/routing.md -> /eda/docs/pcb/routing/      pcb/index.md -> /eda/docs/pcb/
 #
 # A page is listed as a path, or as {page, title, status} when the sidebar
 # should call it something shorter than its H1 or mark it new / beta.

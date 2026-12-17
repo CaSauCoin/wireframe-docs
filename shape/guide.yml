@@ -1,0 +1,139 @@
+# WireFrameShape's user guide: the order of its pages and the words on its home page.
+#
+# Drawn by the website (wireframe-auth/app/docs_site.py) with the same templates as
+# WireFrameEDA's guide (../guide.yml), and published at https://wireframe.com.vn/shape/docs/.
+# A page's URL is its path under docs/:
+#   shape/docs/ui-tour.md  ->  /shape/docs/ui-tour/        shape/docs/index.md  ->  /shape/docs/
+# The app's Help opens /go/wfs/docs, which the site sends to /shape/docs/.
+#
+# Same schema as ../guide.yml; `product:` is the guide's own words (what the template says
+# about it), any key of PRODUCT in app/docs_site.py. A page that exists but is not listed
+# is not published. Media: docs/assets/wfs/ (captured by WireFrameShape's
+# examples/demo/doc_shots.py, listed in manifest.json), docs/assets/generated/ (pictures made
+# by `cargo xtask book`).
+
+product:
+  name: WireFrameShape
+  brand: WireFrameShape
+  mark: wfs
+  label: WireFrameShape guide
+  site_name: WireFrameShape guide
+  publisher: WireFrameShape
+  url: /shape
+  crumb: Guide
+  crumbs_before:
+    - [Home, /]
+    - [WireFrameShape, /shape]
+  kicker: WireFrameShape · User guide
+  home_title: WireFrameShape guide
+  description: >-
+    The user guide of WireFrameShape, a parametric 3D CAD desktop application (sketches with a
+    constraint solver, a feature history, assemblies, sheet metal, exact solids) with an MCP
+    bridge so an AI assistant can work in the open app.
+  llms_title: WireFrameShape guide
+  llms_full_title: WireFrameShape — the complete user guide
+  llms_full: /shape/docs/llms-full.txt
+  search_hint: Search the guide — try “extrude”, “sketch constraints”, “MCP”
+  sections_title: Every tool, section by section
+  sections_text: >-
+    Each page says what a tool is for and how to use it, with pictures and clips recorded
+    from WireFrameShape itself.
+  nav_links:
+    - {label: Download WireFrameShape, url: /shape/download, icon: download}
+    - {label: "WireFrameEDA's guide", url: /eda/docs/, icon: library}
+  help:
+    text: Tell us which page and what you expected. The guide is written against the app as it is; when they disagree, the guide is wrong.
+    label: Contact us
+    url: /contact
+    icon: ask
+  home_help:
+    - {icon: ai, title: Use it from Claude, text: "Add the WireFrame plugin and let Claude work in the open app.", page: claude.md, label: Plugin}
+    - {icon: doc, title: File formats, text: "The CAD, mesh and drawing files it reads and writes.", page: formats.md, label: Formats}
+    - {icon: ask, title: "Something unclear?", text: "Tell us which page and what you expected.", url: /contact, label: Contact us}
+
+home:
+  title: WireFrameShape guide
+  lead: >-
+    WireFrameShape is parametric 3D CAD: sketches with a constraint solver, a feature history that
+    rebuilds when a dimension changes, assemblies, sheet metal, and exact solids. It is the
+    mechanical half of WireFrame: WireFrameEDA owns the schematic and the PCB, WireFrameShape the
+    parts and the enclosures around them.
+  chips:
+    - {title: Install, page: install.md}
+    - {title: Getting started, page: getting-started.md}
+    - {title: A tour of the window, page: ui-tour.md}
+    - {title: Use it from Claude, page: claude.md}
+    - {title: MCP, page: mcp.md}
+    - {title: File formats, page: formats.md}
+  start:
+    - title: Install and sign in
+      text: Windows, macOS or Linux — the installer, the check and the WireFrame account.
+      page: install.md
+      icon: download
+      cta: Install
+    - title: Getting started
+      text: Open the sample design, learn the start page and make your first part.
+      page: getting-started.md
+      icon: flag
+      cta: Start
+    - title: Use it from Claude
+      text: Add the plugin so an AI assistant can work in the app you have open.
+      page: claude.md
+      icon: ai
+      cta: Set it up
+
+sections:
+  - key: start
+    title: Get started
+    icon: flag
+    description: What WireFrameShape is, how to install it and sign in, and a tour of its window.
+    pages:
+      - introduction.md
+      - install.md
+      - getting-started.md
+      - claude.md
+      - ui-tour.md
+
+  - key: modelling
+    title: Modelling
+    icon: cube
+    description: Sketch, constrain, build solids with a history, drive them with parameters, and assemble, bend and mould parts.
+    pages:
+      - design-approach.md
+      - timeline-2d.md
+      - sketching.md
+      - equation-curves.md
+      - features.md
+      - parameters.md
+      - assemblies.md
+      - sheet-metal.md
+      - plastic.md
+
+  - key: files
+    title: Files and setup
+    icon: library
+    description: Open, save and exchange designs, keep them on a share, set shortcuts and updates, deploy to an organization, and fix a start-up problem.
+    pages:
+      - files.md
+      - network-share.md
+      - shortcuts.md
+      - updates.md
+      - managed-deployment.md
+      - code-signing-policy.md
+      - troubleshooting.md
+
+  - key: ai
+    title: AI agents
+    icon: ai
+    description: Drive the app from an AI assistant over MCP, chat with an agent in a side panel, or run a model on your own computer.
+    pages:
+      - mcp.md
+      - agent-chat.md
+      - local-models.md
+
+  - key: reference
+    title: Reference
+    icon: list
+    description: The file formats WireFrameShape reads and writes.
+    pages:
+      - formats.md
