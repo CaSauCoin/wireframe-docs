@@ -101,7 +101,7 @@ A sample opens as an ordinary design you can change; a click on its tile is enou
 <video class="light-ui" src="assets/wfs/getting-started/sample.light.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Clicking the Microcontroller Board tile on the start page: the sample opens, and the view turns to look round it" preload="metadata"></video>
 
 From there, [A tour of the window](ui-tour.md) shows what's where, and
-[Sketching step by step](sketching.md#step-by-step) starts a part of your own.
+[Sketching step by step](sketching.md#start-a-sketch) starts a part of your own.
 
 ### Units
 

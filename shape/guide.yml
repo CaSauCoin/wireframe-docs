@@ -125,15 +125,17 @@ sections:
   - key: ai
     title: AI agents
     icon: ai
-    description: Drive the app from an AI assistant over MCP, chat with an agent in a side panel, or run a model on your own computer.
+    description: Penalty and your own agent in a side panel, your AI app over MCP, or a model on your own computer.
     pages:
-      - mcp.md
+      - ai.md
       - agent-chat.md
+      - mcp.md
       - local-models.md
 
   - key: reference
     title: Reference
     icon: list
-    description: The file formats WireFrameShape reads and writes.
+    description: The file formats WireFrameShape reads and writes, and every tool its MCP server offers.
     pages:
       - formats.md
+      - mcp-tools.md
