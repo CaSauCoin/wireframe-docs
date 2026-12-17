@@ -68,7 +68,7 @@ its flat size and a table of bends to export as DXF or CSV.
 <video class="dark-ui" src="assets/wfs/sheet-metal/flat.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Create Flat Pattern: the tray laid flat with its two bend lines, flat size and bend table" preload="metadata"></video>
 <video class="light-ui" src="assets/wfs/sheet-metal/flat.light.mp4" autoplay loop muted playsinline controls width="100%" aria-label="Create Flat Pattern: the tray laid flat with its two bend lines, flat size and bend table" preload="metadata"></video>
 
-## Rules and tools
+## Sheet metal rules {#rules-and-tools}
 
 **Standard library**, at the top of Sheet Metal Rules, has the stock thicknesses of common
 materials: mild steel and stainless 304 (their sheet gauge charts), aluminium 5052-H32 and
@@ -93,6 +93,8 @@ rules, and **Export pack…** writes them as one. The format is in
 one gauge (`"gauge": "1.5 mm"` a metric thickness; with `bend_method` for the K-factor estimate; its reply's `notes` say what was
 estimated).
 
+### Personal rules
+
 A rule is saved in its design, and a new design starts with only the default steel rule. To use
 the same rules in every design, keep them as **personal rules**, saved in your profile: open
 **Personal rules** at the top of Sheet Metal Rules.
@@ -109,6 +111,8 @@ the same rules in every design, keep them as **personal rules**, saved in your p
 A design keeps its own copy of each rule it uses, so it builds the same on a computer without
 your personal rules. The profile keeps up to 64 of them.
 
+## Mirror and copies
+
 A copy of a sheet metal body is sheet metal too. **Mirror** (`solid.mirror` with `bodies`)
 makes the opposite hand: its own flat pattern, DXF and bend table, the mirror image of the
 original's flat, with the same thickness side, bends and flat lengths, and holes where the
@@ -116,6 +120,10 @@ mirror puts them. A copy from **Move** (`copy: true`) or a body pattern keeps th
 flat pattern. Every copy takes further sheet metal features of its own. Mirroring with
 `combine` joins the two halves into one solid, which has no single sheet model yet; mirroring
 or patterning flange features themselves is not supported yet.
+
+## Edge flanges
+
+### Height
 
 An edge flange's `height` runs along the flange to its far edge. Where it is measured from is
 the feature's `height_from` (Height From in the Flange dialog): `outer` (the default, Outer
@@ -135,6 +143,8 @@ sharp and 16 from the tangent.
 {"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"height_from":"inner"}}
 ```
 
+### Bend position
+
 Where an edge flange's bend starts is its `position` (Bend Position in the Flange dialog): how
 far inside the picked edge the base is cut back. `inside` (the default) puts the outer virtual
 sharp on the edge, (R + T)·tan(θ/2) inside it, so at 90° the flange's outer face is flush with
@@ -151,6 +161,8 @@ leans on out past it.
 ```json
 {"command":"sheet.flange","params":{"edges":[[50,0,2]],"height":20,"angle":"120 deg","position":"tangent"}}
 ```
+
+### Setback and bend relief
 
 An edge flange takes its setback off its own edge only. Where that edge ends at an inside
 corner of the base (the base runs on past it, like the leg of an L), the rest of the base
@@ -173,6 +185,8 @@ The setback is cut out of the base's outline as it was drawn: where the bend lin
 arc of the outline (a plate with rounded corners, bent inside or in the middle), the arc stays
 an arc and ends there, in the flat pattern and the DXF. A free-form curve (an ellipse, a
 spline) in an outline that a setback cuts is followed by tangent arcs within 0.001 mm.
+
+### Corner relief
 
 Where two bends of one edge flange feature meet at a corner of the base, the rule's **corner
 relief shape** (`corner_relief_shape`; Corner Relief Shape in Sheet Metal Rules) says what is
@@ -219,6 +233,8 @@ saved with the design (file format 23).
  "height":20,"corner_relief_shape":"round","corner_relief":"6 mm"}}
 ```
 
+### Closing the corners
+
 Where the edge flanges of one feature meet at a corner of the base, their panels are closed
 toward each other at any bend angle: each end is cut square to the sheet, on a line in the flat
 chosen so that the edges nearest each other (on the inner faces) run parallel, the rule's
@@ -228,6 +244,8 @@ the rule always gave. A corner that can't be closed (a gap under 0.01 mm, flange
 opposite ways, ends that would overlap in the flat pattern) stays open, and the flange feature
 reports a warning saying where. A flange added by a later feature leaves the corner as it was:
 the earlier flange keeps its length and the new one ends at its bend.
+
+### Angle and height per edge
 
 The flanges of one edge flange feature can each have an angle and a height of their own. An
 entry of `edges` is a point `[x, y, z]`, which takes the feature's `height` and `angle`, or an
@@ -300,6 +318,8 @@ edge's fractions, angle, height and side, an explicit `flip: false` included. Th
  "height":"20 mm","angle":"90 deg"}}
 ```
 
+### Further bends
+
 An edge flange can bend more than once: `then` lists further bends, each an `angle` and a
 `height`, and each is a flange on the far edge of the one before it, made in the same command
 and undone with one step. It is the way to make a flap with two or more bends that is part of
@@ -318,6 +338,8 @@ A further bend turns the way the one before it did. `"flip": true` on a bend tur
 way, which makes an offset (a jog): bend 45° out, then 45° back, and the last leg runs parallel to
 the first. In the dialog each further bend has a **turns** choice, Same way or Other way.
 
+### Path Flange
+
 When the shape is easier to draw than to count out, **Path Flange** (`sheet.path_flange`) makes
 the same chain from a sketch. Sketch an open chain of lines on a plane across the edge (square to
 it), starting at the edge, then pick the edge and the lines. Each line becomes a flange as long
@@ -331,6 +353,8 @@ refused, and so is a line too short for its bend. Arcs are not supported yet.
 ```json
 {"command":"sheet.path_flange","params":{"edge":[1,0,20],"sketch":"Path","curves":["p1","p2"]}}
 ```
+
+## Tab
 
 **Tab** (`sheet.tab`) adds a flat piece of material to a sheet in its own plane: a mounting ear,
 a tongue that goes through a slot in another part, more room round a hole, or a lug added after
@@ -355,6 +379,8 @@ sheet is unfolded. Flange on a sketch on the sheet's face still makes a new shee
 
 (A 100 x 60 sheet with `Ear` a 40 x 40 rectangle on its top face, 10 mm on the sheet and 30 mm past its long edge:
 one body with a 40 x 30 tab out of that edge, and a flat pattern in one piece.)
+
+## Returns and side flanges
 
 A flange can also stand on the far edge of another flange: a return, such as a lip turned in
 along the top of a tray's walls. It runs along that edge from end to end, so it follows the
@@ -393,6 +419,8 @@ open with a warning. Side-edge setbacks on curved panels or on only part of an e
 a cut-out are not supported yet. The edge connecting a panel to its existing bend is not a
 free edge. See `examples/regressions/sheet-side-flange-corner.json` for a small reproduction.
 
+## Convert from picked faces
+
 **Picked faces** (Convert's `face` and `faces`; Faces in the dialog): pick a face of the sheet
 and the sharp edges that become bends (`bends`; Bend Edges in the dialog). The faces reached
 from the picked faces across those edges become the sheet. They are surfaces, whatever the body
@@ -427,6 +455,8 @@ its panel (cut it after converting), and bends that close a ring.
 
 (A tray: the block's bottom and its four walls, the rule's thickness in from their outside; the
 block's top is no face of the sheet.)
+
+## Recognize Sheet Metal
 
 **Recognize Sheet Metal** (`sheet.recognize`) reads a body that is sheet metal already (a shelled
 part, a plate, a part from another system) as one sheet. The side of the face picked (`face`;
@@ -467,6 +497,8 @@ The `face` can also be the name `model.faces` lists for it (`"face":"F1:+z"`), w
 computing a point on a face with holes or a curved outline: `model.faces` gives every face a
 `point` that lies on it.
 
+## Flat pattern export
+
 For a shop drawing or spreadsheet, `sheet.export_bend_table` returns CSV by default; choose
 `format: "json"` for structured data. It includes the sheet rule, thickness, bend angles,
 radii, allowances and flat centre-line coordinates. Each bend has its bend angle (`angle_deg`)
@@ -483,6 +515,8 @@ consume an undo step.
 {"command":"sheet.export_bend_table","params":{"format":"csv","path":"bracket-bends.csv"}}
 {"command":"sheet.export_dxf","params":{"path":"bracket-flat.dxf"}}
 ```
+
+### DXF export
 
 The DXF is an AutoCAD 2000 (`AC1015`) drawing in millimetres, made for a laser-cutting shop's
 nesting or CAM software: each kind of line is on a layer of its own, with a colour (AutoCAD's
@@ -529,6 +563,8 @@ For a program that cuts every line it is given, `"bend_lines": false` leaves the
 (`BEND_UP` and `BEND_DOWN` are then empty), and `"layers": "single"` writes every entity on layer
 `0` instead of a layer for each role.
 
+### DXF profiles
+
 A cutter's software often expects its own layer names and colours. A **DXF profile** is a small
 file a shop writes once for its machine: for each role (the outline, the cut-outs, cut text,
 etched text, bends up, bends down, bend notes, pockets, perforation, roll lines) it gives the
@@ -555,6 +591,8 @@ layers; a role is written when both the export's options and the profile allow i
 gives a colour, linetype or layer name that cannot be used is refused with a message saying
 which, and no file is written. The file format: `docs/formats/dxf-profiles.md`.
 
+### Included angle
+
 A bend's angle is how far the sheet turns from flat. Many press brakes are set by the
 **included angle** instead: the angle left between the bend's two sides, 180° less the bend
 angle. A 90° bend is 90° either way, but a 58° bend is set as 122°. The rule's `angle_display`
@@ -572,10 +610,14 @@ keeps the setting in its rule, so templates made from it read their bends the sa
 {"command":"sheet.export_dxf","params":{"path":"bracket-flat.dxf","bend_notes":true}}
 ```
 
+### One file per body
+
 A design with several sheet bodies exports one file for each with `"per_body": true`: the files
 are `<path>-<body>.dxf` (characters a file name cannot hold become `_`; two bodies that would
 share a name get `_2`, `_3`…), and the reply lists them in `files`. Without a `path` it lists
 their DXF texts instead.
+
+## Cuts and the flat pattern
 
 Base-flange profiles keep their interior holes. Through cuts that cross a sheet edge become
 notches in the flat outline; overlapping and repeated cuts remove their combined area once.
@@ -588,6 +630,8 @@ exactly (`cutout_shapes`): a round hole as `{"circle": {"center", "radius"}}`, a
 `line`, `arc` (centre, radius, start and sweep in degrees) and `polyline` segments (one
 `polyline` for each ellipse quarter, spline or glyph curve).
 
+### Separate pieces
+
 Cuts can leave separate material pieces, including the centre of a ring cut. These pieces
 remain one logical sheet group through Unfold / Refold and export as separate flat outlines.
 A piece a cut parts from its panel that holds none of the panel's joints (a flange cut off along
@@ -596,6 +640,8 @@ folded or flat, and in the DXF. A cut that leaves the sheet in several pieces gi
 every piece is as much the sheet as any other.
 Large profiles that exceed the geometry processing budget report an error instead of
 exporting a partial outline.
+
+### Box, Cylinder and Hole cuts
 
 A Box cut, or a Cylinder cut whose axis is the sheet's normal, machines the sheet like the
 extrude of its footprint: through the sheet it is a cut-out (a cylinder a round one), and
@@ -607,6 +653,8 @@ of the flat pattern and a `CIRCLE` in the DXF, a countersink keeps its conical b
 through Unfold / Refold, and a counterbore or a blind flat-bottomed hole is a round pocket. A hole
 slanted to its panel, a countersink across a bend and a drill point are refused.
 
+### Pockets through Unfold / Refold
+
 Parallel, untapered extrude cuts also preserve shallow pockets through Unfold / Refold.
 The pocket floor and side walls remain solid geometry; overlapping cuts from opposite sides
 become a through hole wherever they remove the whole thickness. Flat-pattern JSON lists
@@ -615,6 +663,8 @@ DXF pocket boundaries use `POCKET_BOTTOM_Z…_TO_…_MM`, `POCKET_TOP_Z…_TO_�
 `POCKET_INTERNAL_Z…_TO_…_MM` layers. These are machining operations, so do not treat every
 pocket layer as a through-cut contour when importing the drawing into a CAM tool. (Text
 machined to a depth is a marking, on `ETCH`.)
+
+### Extrude Intersect
 
 Extrude Intersect on a straight base or an unfolded sheet retains the material inside both
 the current tool footprint and its depth interval, including interior holes, detached islands
@@ -631,6 +681,8 @@ but a pocket crossing a bend zone cannot yet be refolded. Machining folded bend 
 tapered sheet cuts and other unsupported 3D sheet Cut/Intersect operations report an error before changing
 the design; they cannot silently restore removed material during a later sheet rebuild.
 
+### Features the flat pattern does not know
+
 Other features that change a sheet body's material without the sheet knowing it (a fillet or
 chamfer on a corner, an extrude joined onto it, a Mirror or Combine joined into it) are not in
 the flat pattern yet. Such a feature warns, and while the body carries its change the flat
@@ -638,6 +690,10 @@ pattern, the DXF and the bend table are refused with an error that names it, rat
 a part that does not match the body. A later sheet metal feature rebuilds the body from its sheet
 features and says that the change is not kept. Moving the body, splitting its faces and cosmetic
 threads leave the flat pattern as it is.
+
+## Sketches on a sheet and face names
+
+### Sketches on a face
 
 A sketch can be drawn on a flat face of the sheet: a face of any panel, on either side. Pick the
 face (or give `sketch.create` the point `plane: {face: [x, y, z]}`) and the sketch attaches to it
@@ -649,6 +705,8 @@ its DXF have it, and on the bottom face y runs the other way, as seen from below
 is gone (its flange is suppressed or deleted) the sketch reports a lost attachment instead of
 moving to another face; **Redefine Sketch Plane** attaches it to another face. `fixed: true`
 still freezes the picked plane in space.
+
+### Face names
 
 A sheet has no face names of its own: it reports what each face of its body was made for, and
 the model names the face from that, as it names every feature's faces. `model.faces` lists the

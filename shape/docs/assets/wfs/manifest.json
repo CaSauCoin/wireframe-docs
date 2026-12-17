@@ -284,6 +284,30 @@
       "licence": "MIT OR Apache-2.0"
     },
     {
+      "path": "ui-tour/browser.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the browser from the screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.light.png, cut with Pillow from ui-tour/window.light.png (captured with examples/demo/doc_shots.py --light)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/browser.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the browser from the screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.png, cut with Pillow from ui-tour/window.png (captured with examples/demo/doc_shots.py)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/command-search.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the command search field from the screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.light.png, cut with Pillow from ui-tour/window.light.png (captured with examples/demo/doc_shots.py --light)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/command-search.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the command search field from the screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.png, cut with Pillow from ui-tour/window.png (captured with examples/demo/doc_shots.py)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
       "path": "ui-tour/navigate.light.mp4",
       "author": "WireFrameShape contributors",
       "what": "original screen recording of WireFrameShape 1.0.1 (light theme, software renderer) orbiting, panning and zooming the Microcontroller Board sample, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py --light",
@@ -293,6 +317,54 @@
       "path": "ui-tour/navigate.mp4",
       "author": "WireFrameShape contributors",
       "what": "original screen recording of WireFrameShape 1.0.1 (default dark theme, software renderer) orbiting, panning and zooming the Microcontroller Board sample, with the original drawn pointer of examples/demo/overlay.py and labels set in DejaVu Sans Bold, captured with examples/demo/doc_shots.py",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/status-bar.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the status bar from the screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.light.png, cut with Pillow from ui-tour/window.light.png (captured with examples/demo/doc_shots.py --light)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/status-bar.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the status bar from the screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.png, cut with Pillow from ui-tour/window.png (captured with examples/demo/doc_shots.py)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/title-bar.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the title bar from the screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.light.png, cut with Pillow from ui-tour/window.light.png (captured with examples/demo/doc_shots.py --light)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/title-bar.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the title bar from the screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.png, cut with Pillow from ui-tour/window.png (captured with examples/demo/doc_shots.py)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/toolbar.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the toolbar from the screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.light.png, cut with Pillow from ui-tour/window.light.png (captured with examples/demo/doc_shots.py --light)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/toolbar.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the toolbar from the screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.png, cut with Pillow from ui-tour/window.png (captured with examples/demo/doc_shots.py)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/viewport.light.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the viewport with the axis view and navigation bar from the screenshot of WireFrameShape 1.0.1 itself (light theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.light.png, cut with Pillow from ui-tour/window.light.png (captured with examples/demo/doc_shots.py --light)",
+      "licence": "MIT OR Apache-2.0"
+    },
+    {
+      "path": "ui-tour/viewport.png",
+      "author": "WireFrameShape contributors",
+      "what": "crop of the viewport with the axis view and navigation bar from the screenshot of WireFrameShape 1.0.1 itself (default dark theme, software renderer) showing the Microcontroller Board sample open, with the original numbered callouts of window.png, cut with Pillow from ui-tour/window.png (captured with examples/demo/doc_shots.py)",
       "licence": "MIT OR Apache-2.0"
     },
     {
